@@ -22,6 +22,7 @@ export const WORK: WorkItem[] = [
   { slug: 'rhyl-ecc', name: 'Rhyl Education & Community Centre', url: 'https://rhylecc.org.uk', place: { tr: 'Rhyl, Galler', en: 'Rhyl, Wales' }, kind: { tr: 'Eğitim ve topluluk merkezi', en: 'Education & community centre' } },
   { slug: 'nightingale-cafe', name: 'Nightingale Cafe', url: 'https://nightingale-cafe.com', place: { tr: 'Edmonton, Londra', en: 'Edmonton, London' }, kind: { tr: 'Mahalle kafesi', en: 'Neighbourhood café' } },
   { slug: 'camlica-nehari', name: 'Çamlıca Nehari Merkezi', url: 'https://basarirotasi.org', place: { tr: 'Türkiye', en: 'Türkiye' }, kind: { tr: 'Eğitim merkezi', en: 'Education centre' } },
+  { slug: 'ocean-bh14', name: 'Ocean BH14', url: 'https://oceanbh14.co.uk', place: { tr: 'Poole ve Bournemouth', en: 'Poole & Bournemouth' }, kind: { tr: 'Baskı ve tasarım', en: 'Print & design' }, note: { tr: 'Adım adım teklif formu ve tarayıcıda çalışan baskı dosyası kontrolü.', en: 'Step-by-step quote form and an in-browser print file check.' } },
 ];
 
 /** Yapımı devam eden siteler: müşteri sitesi değil, henüz kendi alan adı yok. Sayfada ayrı bölümde gösterilir. En güçlü görünenler üstte. */
