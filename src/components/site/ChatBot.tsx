@@ -2,10 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { GoogleCalendarButton } from './GoogleCalendarButton';
 
-const WEBHOOK_URL =
-  'https://nt3ys1ml.rpcd.host/webhook/b7256006-aad8-48e9-a2c6-88f10664f5a8';
-const CALLBACK_WEBHOOK_URL =
-  'https://nt3ys1ml.rpcd.host/webhook/a1efbd5d-e366-4aeb-affb-8c75dbcfe5f8';
+// Cloudflare Pages Functions: functions/api/era-*.ts
+const CHAT_URL = '/api/era-chat';
+const CALLBACK_URL = '/api/era-callback';
 const CALENDAR_URL = 'https://calendar.app.google/FZnTjsWGfCy33WF36';
 const STORAGE_KEY = 'mgl-chat-session';
 
@@ -172,7 +171,7 @@ export function ChatBot() {
         role: m.role,
         content: m.text,
       }));
-      const res = await fetch(WEBHOOK_URL, {
+      const res = await fetch(CHAT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -184,7 +183,7 @@ export function ChatBot() {
         }),
       });
       if (!res.ok) {
-        throw new Error(`Chat workflow returned ${res.status}`);
+        throw new Error(`Chat returned ${res.status}`);
       }
       let replyText: string | null = null;
       const raw = await res.text();
@@ -251,7 +250,7 @@ export function ChatBot() {
     setCallbackSending(true);
     setCallbackError(null);
     try {
-      const res = await fetch(CALLBACK_WEBHOOK_URL, {
+      const res = await fetch(CALLBACK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -269,8 +268,8 @@ export function ChatBot() {
       pushMessage({
         role: 'assistant',
         text: isTR
-          ? `Numaranızı aldım (${normalized}). Asistanımız birazdan sizi arayacak.`
-          : `Got your number (${normalized}). Our assistant will call you shortly.`,
+          ? `Numaranızı aldım (${normalized}). Mustafa Bey en kısa sürede sizi arayacak.`
+          : `Got your number (${normalized}). Mustafa will call you as soon as he can.`,
         ts: Date.now(),
       });
     } catch {
@@ -577,8 +576,8 @@ export function ChatBot() {
                     }}
                   >
                     {isTR
-                      ? 'Numaranızı bırakın, asistanımız arasın'
-                      : 'Leave your number, our assistant will call'}
+                      ? 'Numaranızı bırakın, sizi arayalım'
+                      : 'Leave your number, we will call you'}
                   </span>
                   <button
                     onClick={() => setCallbackOpen(false)}
@@ -699,7 +698,7 @@ export function ChatBot() {
                   />
                 </div>
                 <p style={{ margin: '8px 0 0', fontSize: 10, color: 'var(--fg-3)', lineHeight: 1.45 }}>
-                  {isTR ? 'Göndererek demo aramasını ve gizlilik bildirimimizi kabul edersiniz.' : 'By sending, you request a demo call and acknowledge our privacy notice.'}{' '}
+                  {isTR ? 'Göndererek aranmayı ve gizlilik bildirimimizi kabul edersiniz.' : 'By sending, you request a call and acknowledge our privacy notice.'}{' '}
                   <a href={isTR ? '/legal' : '/en/legal'} style={{ color: 'var(--ember)' }}>{isTR ? 'Gizlilik' : 'Privacy'}</a>
                 </p>
               </div>
@@ -734,8 +733,8 @@ export function ChatBot() {
                 </span>
                 <span style={{ flex: 1 }}>
                   {isTR
-                    ? 'Numaranız alındı. Asistanımız birazdan arayacak.'
-                    : 'Got your number. Our assistant is calling shortly.'}
+                    ? 'Numaranız alındı. Mustafa Bey en kısa sürede arayacak.'
+                    : 'Got your number. Mustafa will call you as soon as he can.'}
                 </span>
               </div>
             )}
