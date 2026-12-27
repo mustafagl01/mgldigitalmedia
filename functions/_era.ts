@@ -1,5 +1,6 @@
 // Era sohbeti ve geri arama formunun ortak parcalari (Cloudflare Pages Functions).
-// Sirlar Cloudflare Pages ortam ayarlarinda durur: ERA_LLM_KEY, ERA_LLM_URL, ERA_TG_TOKEN, ERA_TG_CHAT.
+// Sirlar Cloudflare Pages ortam ayarlarinda durur: ERA_LLM_KEY, ERA_LLM_URL, ERA_TG_TOKEN, ERA_TG_CHAT,
+// istege bagli ERA_TG_GROUP + ERA_TG_THREAD (gruptaki konu; yazilamazsa ERA_TG_CHAT'e gider).
 // Repo PUBLIC: bu dosyaya anahtar yazma.
 
 export interface Env {
@@ -8,6 +9,8 @@ export interface Env {
   ERA_LLM_MODEL?: string;
   ERA_TG_TOKEN?: string;
   ERA_TG_CHAT?: string;
+  ERA_TG_GROUP?: string;
+  ERA_TG_THREAD?: string;
 }
 export interface Ctx {
   request: Request;

@@ -36,4 +36,10 @@ r = await iste(cb, { phone: '+44 7700 900123', name: 'Ali <b>', language: 'tr', 
 bak('geri arama Telegram metni', r.s === 200 && tg.text.includes('+447700900123') && !tg.parse_mode, '\n' + tg.text.replace(/^/gm, '     '));
 bak('kisa numara', (await iste(cb, { phone: '123' })).s === 400);
 tgOk = false; bak('Telegram hata verirse musteriye "alindi" denmez', (await iste(cb, { phone: '+447700900123' })).s === 502);
+tgOk = true; const grup = { ...env, ERA_TG_GROUP: '-100', ERA_TG_THREAD: '3' };
+r = await iste(cb, { phone: '+447700900123' }, { e: grup });
+bak('grup varsa konuya gider', r.s === 200 && tg.chat_id === '-100' && tg.message_thread_id === 3);
+globalThis.fetch = async (u, o) => { tg = JSON.parse(o.body); return new Response('{}', { status: tg.chat_id === '1' ? 200 : 400 }); };
+r = await iste(cb, { phone: '+447700900123' }, { e: grup });
+bak('konu silinmisse ozel sohbete gider', r.s === 200 && tg.chat_id === '1' && !tg.message_thread_id);
 process.exit(kotu ? 1 : 0);

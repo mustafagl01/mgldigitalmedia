@@ -24,21 +24,25 @@ export const onRequestPost = async ({ request, env }: Ctx): Promise<Response> =>
     talk ? `\nSon konuşma:\n${talk}` : '',
   ].filter(Boolean).join('\n').slice(0, 3900);
 
-  try {
-    // parse_mode yok: musterinin yazdigi metin bicim olarak yorumlanmasin.
-    const res = await fetch(`https://api.telegram.org/bot${env.ERA_TG_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.ERA_TG_CHAT, text, disable_web_page_preview: true }),
-      signal: AbortSignal.timeout(12_000),
-    });
-    if (!res.ok) {
-      console.error('era telegram', res.status);
-      return json({ error: 'upstream' }, 502);
-    }
-    return json({ ok: true });
-  } catch (e) {
-    console.error('era telegram', e instanceof Error ? e.name : 'error');
-    return json({ error: 'upstream' }, 502);
+  // Once gruptaki konu, olmazsa ozel sohbet: musteri talebi kaybolmasin.
+  const targets: Record<string, unknown>[] = [{ chat_id: env.ERA_TG_CHAT }];
+  if (env.ERA_TG_GROUP && env.ERA_TG_THREAD) {
+    targets.unshift({ chat_id: env.ERA_TG_GROUP, message_thread_id: Number(env.ERA_TG_THREAD) });
   }
+  for (const target of targets) {
+    try {
+      // parse_mode yok: musterinin yazdigi metin bicim olarak yorumlanmasin.
+      const res = await fetch(`https://api.telegram.org/bot${env.ERA_TG_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...target, text, disable_web_page_preview: true }),
+        signal: AbortSignal.timeout(8_000),
+      });
+      if (res.ok) return json({ ok: true });
+      console.error('era telegram', res.status);
+    } catch (e) {
+      console.error('era telegram', e instanceof Error ? e.name : 'error');
+    }
+  }
+  return json({ error: 'upstream' }, 502);
 };
