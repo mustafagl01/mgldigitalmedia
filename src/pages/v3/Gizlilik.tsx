@@ -27,7 +27,7 @@ export default function Gizlilik() {
     [t('Sahiplik ve iptal', 'Ownership and cancellation'), [
       t('Web siteleri tek seferlik satın alınır ve sizin olur; ilk yıl barındırma dahildir.', 'Websites are a one-off purchase and belong to you; the first year of hosting is included.'),
       t('Asgari süreler: Hazır otomasyon 3 ay, Bağlantılı 6 ay, Kapsamlı 12 ay; süre canlıya alındığı gün başlar.', 'Minimum terms: Ready-made 3 months, Connected 6, Complex 12; the term starts on go-live.'),
-      t('Reklam yönetimi ve asistanların aylık ücreti istediğiniz zaman durdurulabilir; asistan kullanım paketleri yanmaz; reklam bütçesi doğrudan platforma ödenir.', 'Ads management and assistant monthly fees can be stopped any time; assistant usage bundles never expire; ad spend is paid directly to the platform.'),
+      t('Reklam yönetimi ve WhatsApp asistanının aylık ücreti istediğiniz zaman durdurulabilir; asistan kullanım paketleri yanmaz; reklam bütçesi doğrudan platforma ödenir.', 'Ads management and WhatsApp assistant monthly fees can be stopped any time; assistant usage bundles never expire; ad spend is paid directly to the platform.'),
     ]],
   ];
   return (

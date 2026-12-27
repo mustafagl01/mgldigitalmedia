@@ -18,16 +18,17 @@ export function HomePricing() {
   const isTR = language === 'tr';
 
   const p = pricing.packages;
+  const firstPack = pricing.creditPacks.find((x) => x.product === 'voice');
 
   const columns = [
     {
       titleTR: 'Asistanlar',
       titleEN: 'Assistants',
-      headTR: 'Aylık sistem ücreti',
-      headEN: 'Monthly system fee',
-      priceLabel: `${formatPrice(p.voice.price, region)} / ${isTR ? 'ay' : 'month'}`,
-      subTR: `Sesli ve WhatsApp asistanı. İkisini birden alırsanız aylık bedel tek ödenir. Üstüne kullanım: ${formatUnitRate(p.voice.usageRate ?? 0, region)} ${isTR ? 'konuşma dakikası' : 'per minute'}, ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)} ${isTR ? 'AI yanıtı' : 'per AI reply'}.`,
-      subEN: `Voice and WhatsApp assistants. Take both and the monthly fee is paid once. Usage on top: ${formatUnitRate(p.voice.usageRate ?? 0, region)} per connected minute, ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)} per AI reply.`,
+      headTR: 'Telefon asistanı, tek seferlik kurulum',
+      headEN: 'Phone assistant, one-off setup',
+      priceLabel: formatPrice(p.voice.setupFee, region),
+      subTR: `Dakikalar paketle alınır ve bitene kadar sizindir: ${firstPack?.units} dakika ${formatPrice(firstPack?.price ?? 0, region)}. WhatsApp asistanında kurulum yok; aylık ${formatPrice(p.whatsapp.price, region)} artı AI yanıtı başına ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)}.`,
+      subEN: `Minutes come in packs and stay yours until used: ${firstPack?.units} minutes for ${formatPrice(firstPack?.price ?? 0, region)}. The WhatsApp assistant has no setup fee; ${formatPrice(p.whatsapp.price, region)} a month plus ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)} per AI reply.`,
       href: '/pricing/local#asistan',
     },
     {

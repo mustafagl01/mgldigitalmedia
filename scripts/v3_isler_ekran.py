@@ -13,6 +13,7 @@ OUT = Path(__file__).resolve().parent.parent / "public" / "v3" / "isler"
 OUT.mkdir(parents=True, exist_ok=True)
 
 SITES = {
+    "mgl-systems": "https://www.mglsystems.uk",
     "elms-coffee-shop": "https://elmscoffeeshop.com",
     "nightingale-cafe": "https://nightingale-cafe.com",
     "selcem-mobile-chef": "https://selcemmobilechef.co.uk",

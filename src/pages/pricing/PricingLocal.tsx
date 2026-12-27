@@ -68,7 +68,7 @@ export default function PricingLocal({ mode = 'webads' }: { mode?: Mode }) {
             <p className="v3-lede">
               {showWeb
                 ? (isEN ? 'Websites and ads management at fixed prices. What is included, and third-party costs such as domains and email, are written down before work starts.' : 'Web sitesi ve reklam yönetimi sabit fiyatla. Neyin dahil olduğu ve domain, e-posta gibi üçüncü taraf ücretleri işe başlamadan yazılı belirtilir.')
-                : (isEN ? 'A monthly system fee plus usage. The assistant takes bookings and orders and hands the conversation to you whenever you want.' : 'Aylık sistem ücreti artı kullanım. Asistan randevu ve sipariş alır, istediğiniz an konuşmayı size devreder.')}
+                : (isEN ? 'The phone assistant is a one-off setup plus minute packs; the WhatsApp assistant is a small monthly fee plus replies. The assistant takes bookings and orders and hands the conversation to you whenever you want.' : 'Telefon asistanı tek seferlik kurulum ve dakika paketiyle, WhatsApp asistanı küçük bir aylık ücret ve yanıt paketiyle çalışır. Asistan randevu ve sipariş alır, istediğiniz an konuşmayı size devreder.')}
             </p>
             {showWeb && (
               <div className="v3-btns">
@@ -117,8 +117,8 @@ export default function PricingLocal({ mode = 'webads' }: { mode?: Mode }) {
           <h2 style={h2}>{isEN ? 'AI assistants' : 'AI asistanlar'}</h2>
           <p style={lede}>
             {isEN
-              ? 'Usage is loaded with prepaid bundles; unused minutes and replies never expire. Take both assistants and the monthly system fee is paid once.'
-              : 'Kullanım ön ödemeli paketlerle yüklenir; kalan dakika ve yanıtlar yanmaz, bitene kadar kullanılır. İki asistanı birlikte alırsanız aylık sistem ücreti bir kez ödenir.'}
+              ? 'Usage is loaded with prepaid bundles; unused minutes and replies never expire.'
+              : 'Kullanım ön ödemeli paketlerle yüklenir; kalan dakika ve yanıtlar yanmaz, bitene kadar kullanılır.'}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(320px,100%),1fr))', gap: '1rem' }}>
             {ASSISTANTS.map((t) => (
@@ -229,11 +229,11 @@ function AssistantCard({ t, pricing, region, isEN, wa }: { t: LocalTierContent }
       </div>
       <div style={{ borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', padding: '0.8rem 0' }}>
         <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--ink)' }}>
-          {formatPrice(tier.price, region)}<span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--muted)' }}>{isEN ? ' / month' : ' / ay'}</span>
+          {formatPrice(tier.price || tier.setupFee, region)}<span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--muted)' }}>{tier.price ? (isEN ? ' / month' : ' / ay') : (isEN ? ' one-off setup' : ' tek seferlik kurulum')}</span>
         </div>
         <div style={{ fontSize: '0.86rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
-          {tier.setupFee > 0
-            ? `${isEN ? 'Setup' : 'Kurulum'} ${formatPrice(tier.setupFee, region)}${tier.setupNote ? ` (${tier.setupNote[lang]})` : ''}`
+          {product === 'voice'
+            ? (isEN ? `Order printer ${formatPrice(pricing.thermalPrinterPrice, region)}, only if you want one · then a minute pack` : `Sipariş yazıcısı isterseniz ${formatPrice(pricing.thermalPrinterPrice, region)} · sonra dakika paketi`)
             : (isEN ? 'No setup fee' : 'Kurulum ücreti yok')}
           {tier.usageRate != null && ` · ${isEN ? 'without a bundle' : 'paketsiz'} ${formatUnitRate(tier.usageRate, region)} / ${unit}`}
         </div>

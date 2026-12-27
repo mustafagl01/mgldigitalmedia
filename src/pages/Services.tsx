@@ -184,7 +184,8 @@ export default function Services() {
                 {tier ? (
                   <div className="service-card__price">
                     <div><small>{isTR ? 'Kurulum' : 'Setup'}</small><strong>{tier.setupFee === 0 ? (isTR ? 'Ücretsiz' : 'Free') : tier.priceFrom ? formatFrom(tier.setupFee, region, !isTR) : formatPrice(tier.setupFee, region)}</strong></div>
-                    <div><small>{tier.priceUnit === 'year' ? (isTR ? 'Yıllık' : 'Yearly') : (isTR ? 'Aylık' : 'Monthly')}</small><strong>{formatPrice(tier.price, region)}</strong></div>
+                    {tier.price > 0 && <div><small>{tier.priceUnit === 'year' ? (isTR ? 'Yıllık' : 'Yearly') : (isTR ? 'Aylık' : 'Monthly')}</small><strong>{formatPrice(tier.price, region)}</strong></div>}
+                    {service.packageKey === 'voice' && pricing.creditPacks.filter((x) => x.product === 'voice').slice(0, 1).map((x) => <div key={x.key}><small>{x.units} {isTR ? 'dakika' : 'minutes'}</small><strong>{formatPrice(x.price, region)}</strong></div>)}
                     {tier.usageRate != null && <div><small>{isTR ? 'Kullanım' : 'Usage'}</small><strong>{formatUnitRate(tier.usageRate, region)} / {tier.usageUnit === 'minute' ? (isTR ? 'dk' : 'min') : (isTR ? 'AI yanıtı' : 'AI reply')}</strong></div>}
                   </div>
                 ) : (

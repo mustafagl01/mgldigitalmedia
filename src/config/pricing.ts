@@ -16,8 +16,13 @@
  *
  * Model üç kalemden oluşur ve müşteri bu üçünü ezberleyebilmeli:
  *   1) Kurulum  — £0 (hazır ürün) / £200 (tek şey) / £400 (işletmenin bütünü) / £500 (entegrasyonlu)
- *   2) Aylık    — £9,90 (asistan sistemi) / £29 (kurulmuş sistem bakımı) / £99-169 (reklam)
+ *   2) Aylık    — £9,90 (WhatsApp asistanı) / £29 (kurulmuş sistem bakımı) / £99-169 (reklam)
  *   3) Kullanım — kontör: sesli dakika, WhatsApp AI yanıtı
+ *
+ * 2026-12-27, kullanıcı talimatı: SESLİ ASİSTANDA AYLIK BEDEL YOK. Kurulum £200, sipariş yazıcısı
+ * isteğe bağlı £200, üç dakika paketi (200 / 500 / 1.000), bitene kadar geçerli. www.mglsystems.uk ile
+ * aynı olmalı. £9,90 aylık yalnız WhatsApp asistanında kaldı. TL: £200 = 12.999 ₺ (web paketinde onaylı
+ * eşleşme), 200 dakika = 3.200 ₺ (yürürlükteki 16 ₺/dakika tarifesi).
  *
  * Kur: £1 = 65 ₺ (yalnızca önceden onaylanmış kalemler için geçerli).
  */
@@ -102,8 +107,6 @@ export type PackageTier = {
   priceTbd?: boolean;
   /** Büyük/özel kullanım eşiğinin üstü için not (örn. reklam bütçesi tavanı). */
   enterpriseNote?: { tr: string; en: string };
-  /** Kurulum ücretine dahil olan kalemi açıklayan kısa not (örn. donanım dahil). */
-  setupNote?: { tr: string; en: string };
 };
 
 /** Kontör paketi — hacimle birim fiyat düşer. */
@@ -117,12 +120,6 @@ export type CreditPack = {
   /** Birim fiyat — units'ten türetilebilir ama vitrinde yuvarlanmış hâli gösterilir. */
   unitRate: number;
   name: string;
-};
-
-/** Paket almadan kullananın kademeli tarifesi (üst sınır dahil). */
-export type UsageTier = {
-  upTo: number;
-  rate: number;
 };
 
 /**
@@ -152,7 +149,6 @@ export type RegionalPricing = {
   thermalPrinterPrice: number;
   packages: Record<PackageTierKey, PackageTier>;
   creditPacks: CreditPack[];
-  voiceUsageTiers: UsageTier[];
 };
 
 const TR_PACKAGES: Record<PackageTierKey, PackageTier> = {
@@ -160,15 +156,9 @@ const TR_PACKAGES: Record<PackageTierKey, PackageTier> = {
     key: 'voice',
     category: 'agents',
     name: 'AI Telefon Asistanı',
-    price: 649,
-    // 2026-09-25: kullanıcı talimatı — kurulum 400£ karşılığı, içinde 200£'lik
-    // termal yazıcı dahil. TL'si dosya kuralına göre uydurulmaz; kullanıcı
-    // burada açıkça 65 kur ile 26.000₺ onayladı (bkz. dosya başı TRY politikası).
-    setupFee: 26000,
-    setupNote: { tr: 'sipariş alan işletmelerde sipariş fişi yazıcısı dahil', en: 'order printer included for businesses taking orders' },
-    priceUnit: 'month',
+    price: 0, // aylık bedel yok (dosya başı, 2026-12-27)
+    setupFee: 12999,
     usageUnit: 'minute',
-    usageRate: 16,
     adManagementPercent: 0,
     deliveryDays: 7,
   },
@@ -339,12 +329,7 @@ const GB_PACKAGES: Record<PackageTierKey, PackageTier> = {
   voice: {
     ...TR_PACKAGES.voice,
     name: 'Voice Assistant',
-    price: 9.9,
-    usageRate: 0.25,
-    // 2026-09-25: kullanıcı talimatı — kurulum £400, içinde £200'lük termal
-    // yazıcı dahil.
-    setupFee: 400,
-    setupNote: { tr: 'Termal yazıcı dahil', en: 'Thermal printer included' },
+    setupFee: 200,
   },
   whatsapp: { ...TR_PACKAGES.whatsapp, name: 'WhatsApp Assistant', price: 9.9, usageRate: 0.007 },
   automation: { ...TR_PACKAGES.automation, name: 'Ready-made Automation', price: 49, setupFee: 349 },
@@ -389,18 +374,12 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     thermalPrinterPrice: 12999,
     packages: TR_PACKAGES,
     creditPacks: [
+      { key: 'voice-200', product: 'voice', units: 200, price: 3200, unitRate: 16, name: 'İlk paket' },
       { key: 'voice-500', product: 'voice', units: 500, price: 7499, unitRate: 15, name: 'Başlangıç' },
       { key: 'voice-1000', product: 'voice', units: 1000, price: 13999, unitRate: 14, name: 'Yoğun' },
-      { key: 'voice-2000', product: 'voice', units: 2000, price: 25999, unitRate: 13, name: 'Hacimli' },
       { key: 'wa-5000', product: 'whatsapp', units: 5000, price: 1899, unitRate: 0.38, name: 'Başlangıç' },
       { key: 'wa-10000', product: 'whatsapp', units: 10000, price: 3199, unitRate: 0.32, name: 'Yoğun' },
       { key: 'wa-20000', product: 'whatsapp', units: 20000, price: 5799, unitRate: 0.29, name: 'Hacimli' },
-    ],
-    voiceUsageTiers: [
-      { upTo: 200, rate: 16 },
-      { upTo: 500, rate: 15 },
-      { upTo: 1000, rate: 14 },
-      { upTo: 2000, rate: 13 },
     ],
   },
   GB: {
@@ -408,21 +387,15 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     currency: { code: 'GBP', symbol: '£', locale: 'en-GB' },
     pricePerMinute: 0.25,
     monthlyEmployerCost: 2200,
-    thermalPrinterPrice: 199,
+    thermalPrinterPrice: 200,
     packages: GB_PACKAGES,
     creditPacks: [
+      { key: 'voice-200', product: 'voice', units: 200, price: 50, unitRate: 0.25, name: 'First pack' },
       { key: 'voice-500', product: 'voice', units: 500, price: 115, unitRate: 0.23, name: 'Starter' },
       { key: 'voice-1000', product: 'voice', units: 1000, price: 210, unitRate: 0.21, name: 'Busy' },
-      { key: 'voice-2000', product: 'voice', units: 2000, price: 400, unitRate: 0.2, name: 'Volume' },
       { key: 'wa-5000', product: 'whatsapp', units: 5000, price: 29, unitRate: 0.0058, name: 'Starter' },
       { key: 'wa-10000', product: 'whatsapp', units: 10000, price: 49, unitRate: 0.0049, name: 'Busy' },
       { key: 'wa-20000', product: 'whatsapp', units: 20000, price: 89, unitRate: 0.00445, name: 'Volume' },
-    ],
-    voiceUsageTiers: [
-      { upTo: 200, rate: 0.25 },
-      { upTo: 500, rate: 0.23 },
-      { upTo: 1000, rate: 0.21 },
-      { upTo: 2000, rate: 0.2 },
     ],
   },
 };
@@ -456,18 +429,4 @@ export function creditPacksFor(
   return REGIONAL_PRICING[region].creditPacks.filter((pack) => pack.product === product);
 }
 
-/**
- * Kademeli tarifeyle sesli asistan kullanım bedeli.
- * Dakikalar kademelere bölünür; her kademe kendi fiyatından hesaplanır.
- */
-export function voiceUsageCost(minutes: number, region: PricingRegionCode): number {
-  const tiers = REGIONAL_PRICING[region].voiceUsageTiers;
-  const used = Math.max(0, minutes);
 
-  // Girilen kademenin oranı TÜM dakikalara uygulanır — kademeler ayrı ayrı
-  // toplanmaz. Örnek: 300 dakika, 201-500 bandındadır, hepsi 23p'den işler.
-  // mglsystems.uk (AloSipariş) canlıda bu yöntemi kullanıyor; iki sitenin aynı
-  // dakika için farklı toplam göstermemesi için burası ona hizalandı.
-  const band = tiers.find((tier) => used <= tier.upTo) ?? tiers[tiers.length - 1];
-  return used * band.rate;
-}

@@ -2,10 +2,15 @@ import React from 'react';
 import { Seo, serviceSchema, faqSchema, breadcrumbSchema } from '../../components/seo/Seo';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { REGIONAL_PRICING } from '../../config/pricing';
+import { formatPrice } from '../../utils/formatPrice';
 
 const CALENDAR_URL = 'https://calendar.app.google/FZnTjsWGfCy33WF36';
-const VOICE_TR = REGIONAL_PRICING.TR.packages.voice;
-const VOICE_GB = REGIONAL_PRICING.GB.packages.voice;
+const TR = REGIONAL_PRICING.TR;
+const GB = REGIONAL_PRICING.GB;
+const PACKS_TR = TR.creditPacks.filter((x) => x.product === 'voice');
+const PACKS_GB = GB.creditPacks.filter((x) => x.product === 'voice');
+const LIST_TR = PACKS_TR.map((x) => `${x.units.toLocaleString('tr-TR')} dakika ${formatPrice(x.price, 'TR')}`).join(', ');
+const LIST_GB = PACKS_GB.map((x) => `${x.units.toLocaleString('en-GB')} minutes ${formatPrice(x.price, 'GB')}`).join(', ');
 
 const FAQS_TR = [
   { question: 'Sesli AI Türkçe konuşabiliyor mu?', answer: 'Evet. Retell AI, Türkçe konuşma tanıma (ASR) ve ElevenLabs ses sentezi (TTS) ile doğal Türkçe konuşma sağlar.' },
@@ -14,7 +19,7 @@ const FAQS_TR = [
   { question: 'Çalışma saatleri dışındaki aramaları karşılayabilir mi?', answer: 'Evet. Mesai dışı aramalar AI asistan tarafından karşılanır, randevu alınır veya ertesi gün için kayıt tutulur.' },
   { question: 'Müşteriler robotla konuştuğunu anlıyor mu?', answer: 'ElevenLabs sesiyle oldukça doğal konuşma üretilir. Yasal ve etik açıdan aramanın başında "AI asistanla konuşuyorsunuz" bilgisi verilmesini öneriyoruz.' },
   { question: 'Mevcut telefon numaram korunur mu?', answer: 'Evet. Mevcut +90 numaranıza yönlendirme yapılır; müşteriler aynı numarayı aramaya devam eder.' },
-  { question: 'Ücretlendirme nasıl?', answer: 'Sesli asistanda kurulum ücreti yoktur. Aylık sistem bedeli 649 TRY olur. Bağlanan çağrılar 16 TRY/dakikadan başlar ve kontör paketiyle düşer; ses, telefon ve üretim tipi AI model/API maliyeti bu dakika ücretine dahildir.' },
+  { question: 'Ücretlendirme nasıl?', answer: `Kurulum ${formatPrice(TR.packages.voice.setupFee, 'TR')}, bir kez ödenir. Sipariş yazıcısı isterseniz ${formatPrice(TR.thermalPrinterPrice, 'TR')}. Dakikalar paketle alınır ve bitene kadar geçerlidir: ${LIST_TR}. Ses, telefon ve AI model/API maliyeti dakika fiyatına dahildir.` },
 ];
 
 const FAQS_EN = [
@@ -24,7 +29,7 @@ const FAQS_EN = [
   { question: 'Can it handle after-hours calls?', answer: 'Yes. After-hours calls are handled by the AI agent — appointments booked, information given, or messages logged for follow-up.' },
   { question: 'Will callers know they\'re talking to AI?', answer: 'ElevenLabs produces very natural speech. We recommend (and configure) the agent to identify itself as AI at the start of the call — both ethically and legally.' },
   { question: 'Can I keep my existing phone number?', answer: 'Yes. Call forwarding is set up from your existing number, so customers keep calling the same number they know.' },
-  { question: 'How is it priced?', answer: 'The voice assistant has no setup fee. The monthly system fee is £9.90. Connected calls start at 25p/min and fall with volume; voice, telephony and production AI model/API usage are included in that minute rate.' },
+  { question: 'How is it priced?', answer: `Setup is ${formatPrice(GB.packages.voice.setupFee, 'GB')}, paid once. An order printer is ${formatPrice(GB.thermalPrinterPrice, 'GB')} if you want one. Minutes come in packs that last until you use them: ${LIST_GB}. Voice, telephony and AI model/API usage are included in the minutes.` },
 ];
 
 const PROCESS_TR = [
@@ -61,8 +66,10 @@ export default function SesliAi() {
     path: '/sesli-ai',
     category: 'AI Voice Agent',
     offers: [
-      { name: 'Sesli AI Aylık Sistem Bedeli', price: VOICE_TR.price, priceCurrency: 'TRY' },
-      { name: 'Voice AI Monthly System Fee', price: VOICE_GB.price, priceCurrency: 'GBP' },
+      { name: 'Sesli AI Kurulumu', price: TR.packages.voice.setupFee, priceCurrency: 'TRY' },
+      { name: 'Voice AI Setup', price: GB.packages.voice.setupFee, priceCurrency: 'GBP' },
+      ...PACKS_TR.map((x) => ({ name: `Sesli AI, ${x.units} dakika`, price: x.price, priceCurrency: 'TRY' })),
+      ...PACKS_GB.map((x) => ({ name: `Voice AI, ${x.units} minutes`, price: x.price, priceCurrency: 'GBP' })),
     ],
   });
 
@@ -76,8 +83,8 @@ export default function SesliAi() {
         }
         description={
           isEN
-            ? 'Managed voice assistant powered by Retell AI. No setup fee, £9.90/month; connected calls from 25p/min including voice, telephony and AI API usage.'
-            : 'Retell AI destekli yönetilen sesli asistan. Kurulum ücretsiz, aylık 649 TRY; bağlı çağrılar ses, telefon ve AI API dahil 16 TRY/dakikadan başlar.'
+            ? `Managed voice assistant powered by Retell AI. ${formatPrice(GB.packages.voice.setupFee, 'GB')} one-off setup, minute packs from ${formatPrice(PACKS_GB[0].price, 'GB')} that last until used.`
+            : `Retell AI destekli yönetilen sesli asistan. Tek seferlik kurulum ${formatPrice(TR.packages.voice.setupFee, 'TR')}, dakika paketleri ${formatPrice(PACKS_TR[0].price, 'TR')} ile başlar ve bitene kadar geçerlidir.`
         }
         path="/sesli-ai"
         locale={isEN ? 'en_GB' : 'tr_TR'}
@@ -194,7 +201,7 @@ export default function SesliAi() {
                       ['Availability', '24/7/365', 'Working hours only'],
                       ['Response time', '< 1.5 seconds', 'Variable, after rings'],
                       ['Simultaneous calls', 'Scales with plan capacity', 'Usually 1 per person'],
-                      ['Monthly cost', '£9.90 + call usage', '£1,500-2,500+'],
+                      ['Cost', `${formatPrice(GB.packages.voice.setupFee, 'GB')} once, then minute packs`, '£1,500-2,500+ a month'],
                       ['Sick days / holidays', 'None', 'Yes'],
                       ['Consistency', 'Follows the approved call flow', 'Varies by person and workload'],
                     ]
@@ -202,7 +209,7 @@ export default function SesliAi() {
                       ['Müsaitlik', '7/24/365', 'Sadece mesai saatleri'],
                       ['Yanıt süresi', '< 1.5 saniye', 'Değişken, zil sonrası'],
                       ['Eş zamanlı arama', 'Paket kapasitesiyle ölçeklenir', 'Genellikle kişi başına 1'],
-                      ['Aylık maliyet', '649 TRY + çağrı kullanımı', 'Ücret ve çalışma modeline göre değişir'],
+                      ['Maliyet', `${formatPrice(TR.packages.voice.setupFee, 'TR')} bir kez, sonra dakika paketi`, 'Ücret ve çalışma modeline göre değişir'],
                       ['Hastalık/izin', 'Yok', 'Var'],
                       ['Tutarlılık', 'Onaylı görüşme akışını izler', 'Kişiye ve yoğunluğa göre değişir'],
                     ]

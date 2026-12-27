@@ -91,16 +91,16 @@ export const ASSISTANTS: LocalTierContent[] = [
 export const LOCAL_FAQS = {
   tr: [
     { question: 'Reklam bütçesi ücrete dahil mi?', answer: 'Hayır. Reklam bütçesi doğrudan Meta veya Google’a, kendi kartınızdan ödenir. Yönetim ücreti sabittir; bütçe üzerinden yüzde alınmaz.' },
-    { question: 'Sözleşme süresi var mı?', answer: 'Reklam yönetimi ve asistanlar aylıktır, istediğiniz zaman durdurabilirsiniz. Web sitesi tek seferlik satın alınır ve sizin olur.' },
+    { question: 'Sözleşme süresi var mı?', answer: 'Reklam yönetimi ve WhatsApp asistanı aylıktır, istediğiniz zaman durdurabilirsiniz. Telefon asistanında süre taahhüdü yoktur; dakikanız bitince yeni paket alırsınız. Web sitesi tek seferlik satın alınır ve sizin olur.' },
     { question: 'Yıllık ücret neleri kapsar?', answer: 'Web sitelerinde yıllık ücret barındırma, SSL, güvenlik güncellemeleri ve bakımı kapsar. Ayrı bir bakım paketi gerekmez.' },
-    { question: 'Dakika ve yanıt paketleri nasıl işler?', answer: 'Sesli asistanda dakika, WhatsApp asistanında AI yanıtı ön ödemeli paketle yüklenir. Paketler bitene kadar geçerlidir, ay sonunda yanmaz. Paket almadan da kullanabilirsiniz; o zaman standart birim fiyat uygulanır.' },
-    { question: 'Sesli ve WhatsApp asistanını birlikte alırsam?', answer: 'Aylık sistem ücreti bir kez ödenir; kullanım her kanal için ayrı ölçülür.' },
+    { question: 'Dakika ve yanıt paketleri nasıl işler?', answer: 'Sesli asistanda dakika, WhatsApp asistanında AI yanıtı ön ödemeli paketle yüklenir. Paketler bitene kadar geçerlidir, ay sonunda yanmaz. WhatsApp asistanını paket almadan da kullanabilirsiniz; o zaman standart birim fiyat uygulanır.' },
+    { question: 'Sesli ve WhatsApp asistanını birlikte alırsam?', answer: 'İkisi ayrı fiyatlanır. Telefon asistanında kurulum ve dakika paketi, WhatsApp asistanında aylık ücret ve yanıt kullanımı vardır.' },
   ],
   en: [
     { question: 'Is the ad budget included?', answer: 'No. Your ad budget is paid directly to Meta or Google from your own card. The management fee is flat; we take no percentage of your spend.' },
-    { question: 'Is there a contract term?', answer: 'Ads management and assistants are monthly and can be stopped any time. A website is a one-off purchase and it is yours.' },
+    { question: 'Is there a contract term?', answer: 'Ads management and the WhatsApp assistant are monthly and can be stopped any time. The phone assistant has no fixed term; you buy another pack when your minutes run out. A website is a one-off purchase and it is yours.' },
     { question: 'What does the yearly fee cover?', answer: 'For websites, the yearly fee covers hosting, SSL, security updates and maintenance. No separate care plan is needed.' },
-    { question: 'How do minute and reply bundles work?', answer: 'Voice minutes and WhatsApp AI replies are loaded with prepaid bundles. Bundles stay valid until used up; they do not expire at the end of the month. You can also use the assistants without a bundle at the standard unit rate.' },
-    { question: 'What if I take both the voice and WhatsApp assistant?', answer: 'The monthly system fee is paid once; usage is measured separately for each channel.' },
+    { question: 'How do minute and reply bundles work?', answer: 'Voice minutes and WhatsApp AI replies are loaded with prepaid bundles. Bundles stay valid until used up; they do not expire at the end of the month. You can also use the WhatsApp assistant without a bundle at the standard unit rate.' },
+    { question: 'What if I take both the voice and WhatsApp assistant?', answer: 'They are priced separately. The phone assistant is setup plus minute packs; the WhatsApp assistant is a monthly fee plus replies.' },
   ],
 };

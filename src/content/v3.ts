@@ -8,6 +8,7 @@ export type L = { tr: string; en: string };
 export type WorkItem = { slug: string; name: string; url: string; place: L; kind: L; note?: L };
 
 export const WORK: WorkItem[] = [
+  { slug: 'mgl-systems', name: 'MGL Systems', url: 'https://www.mglsystems.uk', place: { tr: 'Birleşik Krallık', en: 'United Kingdom' }, kind: { tr: 'AI telefon asistanı · kendi ürünümüz', en: 'AI phone assistant · our own product' }, note: { tr: 'İngilizce ve Türkçe tanıtım sitesi, müşteri paneliyle birlikte.', en: 'English and Turkish product site with a customer panel.' } },
   { slug: 'hisar-tour-uk', name: 'Hisar Tour UK', url: 'https://hisartravel.co.uk', place: { tr: 'Birleşik Krallık', en: 'United Kingdom' }, kind: { tr: 'Hac ve umre turları', en: 'Hajj & Umrah tours' }, note: { tr: 'Ön kayıt formu doğrudan Google Sheets’e düşer, bildirim e-postası gider.', en: 'The pre-registration form lands straight in Google Sheets and sends an email alert.' } },
   { slug: 'little-lily-preschool', name: 'Little Lily Preschool', url: 'https://www.littlelilypreschool.com', place: { tr: 'Hackney, Londra', en: 'Hackney, London' }, kind: { tr: 'Anaokulu', en: 'Nursery' } },
   { slug: 'erco-home-improvements', name: 'ERCO Home Improvements', url: 'https://www.ercohomeimprovements.co.uk', place: { tr: 'Londra', en: 'London' }, kind: { tr: 'İnşaat ve tadilat', en: 'Builders & renovation' } },

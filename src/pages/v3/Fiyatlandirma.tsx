@@ -11,6 +11,7 @@ export default function Fiyatlandirma() {
   const { isEN, t } = useV3();
   const { pricing, region } = useLocation();
   const p = pricing.packages;
+  const firstPack = pricing.creditPacks.find((x) => x.product === 'voice');
   const fp = (n: number) => formatPrice(n, region);
   const from = (n: number) => formatFrom(n, region, isEN);
 
@@ -82,7 +83,7 @@ export default function Fiyatlandirma() {
             {row(t('Kurumsal site', 'Business website'), fp(p['web-site'].setupFee), t(`Beş sayfa · tek seferlik · ilk yıl barındırma dahil, sonra ${fp(p['web-site'].price)}/yıl`, `Five pages · one-off · first year hosting included, then ${fp(p['web-site'].price)}/yr`), '/web-ve-reklam#web')}
             {row(t('Entegrasyonlu site', 'Integrated website'), fp(p['web-integrated'].setupFee), t(`Online sipariş, rezervasyon ve/veya ödeme · ilk yıl barındırma dahil, sonra ${fp(p['web-integrated'].price)}/yıl`, `Online ordering, bookings and/or payments · first year hosting included, then ${fp(p['web-integrated'].price)}/yr`), '/web-ve-reklam#web')}
             {row(t('Meta veya Google reklam', 'Meta or Google ads'), `${fp(p['ads-meta'].price)}${t(' / ay', ' / month')}`, t(`İkisi birlikte ${fp(p['ads-both'].price)}/ay · bütçe hariç`, `Both ${fp(p['ads-both'].price)}/month · ad spend excluded`), '/web-ve-reklam#reklam')}
-            {row(t('AI telefon asistanı', 'AI phone assistant'), `${fp(p.voice.price)}${t(' / ay', ' / month')}`, t(`Kurulum ${fp(p.voice.setupFee)} · dakika paketleri yanmaz · iki asistan birlikte alınırsa aylık ücret bir kez ödenir`, `Setup ${fp(p.voice.setupFee)} · minute bundles never expire · one monthly fee if you take both assistants`), '/asistanlar')}
+            {row(t('AI telefon asistanı', 'AI phone assistant'), fp(p.voice.setupFee), t(`Tek seferlik kurulum · ${firstPack?.units} dakika ${fp(firstPack?.price ?? 0)}, bitene kadar geçerli · sipariş yazıcısı isterseniz ${fp(pricing.thermalPrinterPrice)}`, `One-off setup · ${firstPack?.units} minutes for ${fp(firstPack?.price ?? 0)}, valid until used · order printer ${fp(pricing.thermalPrinterPrice)} if you want one`), '/asistanlar')}
             {row(t('WhatsApp asistanı', 'WhatsApp assistant'), `${fp(p.whatsapp.price)}${t(' / ay', ' / month')}`, t('Kurulum yok · yanıt paketleri yanmaz', 'No setup · reply bundles never expire'), '/asistanlar')}
           </div>
         </div>

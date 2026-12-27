@@ -7,7 +7,7 @@ tags: ["kobi", "ai-otomasyon", "yapay-zeka", "workflow", "dijital-donusum"]
 cover: ""
 faqs:
   - question: "KOBİ'ler için AI otomasyona başlamak için ne kadar bütçe gerekiyor?"
-    answer: "WhatsApp asistanında kurulum ücreti yoktur; sesli asistanda tek seferlik kurulum ücreti vardır (termal yazıcı dahil). İkisinde de aylık 649 TRY/£9,90 sistem bedeli ve kullandığınız kadar kontör işler. Kurulan otomasyon sistemi ise 25.999 TRY/£399 kurulum ve 1.899 TRY/£29 aylık bakımdır. Self-hosted kurulum için sunucu maliyeti aylık €15-30'dur. Başlangıçta en yüksek ROI sağlayan tek bir süreci seçip oradan başlamak en mantıklı yaklaşımdır."
+    answer: "WhatsApp asistanında kurulum ücreti yoktur; aylık 649 TRY/£9,90 sistem bedeli ve kullandığınız kadar kontör işler. Sesli asistanda tek seferlik kurulum ücreti (12.999 TRY/£200) ve bitene kadar geçerli dakika paketleri vardır. Kurulan otomasyon sistemi ise 25.999 TRY/£399 kurulum ve 1.899 TRY/£29 aylık bakımdır. Self-hosted kurulum için sunucu maliyeti aylık €15-30'dur. Başlangıçta en yüksek ROI sağlayan tek bir süreci seçip oradan başlamak en mantıklı yaklaşımdır."
   - question: "Teknik bilgim olmadan AI otomasyon kurmak mümkün mü?"
     answer: "MGL gibi bir ajansla çalışıyorsanız teknik bilgiye gerek yok; tüm kurulum ve bakım ajans tarafından yapılır. Kendiniz kurmak isterseniz n8n'in görsel arayüzü temel seviye ile başlamak için yeterlidir."
   - question: "Hangi süreçleri otomatikleştirmek en çok değer sağlar?"
@@ -138,7 +138,8 @@ Haftalık satış raporu otomatik hazırlanıp Slack/Telegram'a gönderilebilir.
 - Kaçan aramaların AI ile karşılanması: +20 ek randevu/ay = +10.000 TRY
 
 **Maliyet:**
-- Aylık 649 TRY sistem bedeli + kullanım (sesli ve WhatsApp asistanı; WhatsApp'ta kurulum ücretsiz, sesli asistanda tek seferlik kurulum var)
+- WhatsApp asistanı: kurulum ücretsiz, aylık 649 TRY sistem bedeli + kullanım
+- Sesli asistan: tek seferlik kurulum + bitene kadar geçerli dakika paketi
 
 **Net fayda:**
 - Personel tasarrufu: 80 saat × ~70 TRY/saat = 5.600 TRY
