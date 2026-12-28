@@ -12,8 +12,8 @@ export function FoundersBet({ onAnalysisClick }: Props) {
     language === 'tr'
       ? [
           {
-            h: 'Asistanlarda kullandığınız kadar',
-            p: 'Sesli asistanda tek seferlik kurulum ve bitene kadar geçerli dakika paketi vardır. WhatsApp asistanını ücretsiz kurarız; küçük bir aylık sistem bedeli ve gönderilen AI yanıtı kadar kontör ödersiniz. Reklam bütçeniz ise doğrudan platforma ödenir; üzerinden komisyon almayız.',
+            h: 'Asistanlarda açık ücret',
+            p: 'Sesli asistanda tek seferlik kurulum ve aylık dakika paketi vardır. WhatsApp asistanını ücretsiz kurarız; küçük bir aylık sistem bedeli ve gönderilen AI yanıtı kadar kontör ödersiniz. Reklam bütçeniz ise doğrudan platforma ödenir; üzerinden komisyon almayız.',
           },
           {
             h: 'Sabit fiyat, yazılı kapsam',
@@ -26,8 +26,8 @@ export function FoundersBet({ onAnalysisClick }: Props) {
         ]
       : [
           {
-            h: 'Pay for what the assistants do',
-            p: 'The voice assistant is a one-off setup plus minute packs that last until you use them. We set up the WhatsApp assistant free; you pay a small monthly system fee and credit for the AI replies it sends. Ad budget is paid directly to the platform; we take no cut of it.',
+            h: 'Clear assistant pricing',
+            p: 'The voice assistant is a one-off setup plus a monthly minute pack. We set up the WhatsApp assistant free; you pay a small monthly system fee and credit for the AI replies it sends. Ad budget is paid directly to the platform; we take no cut of it.',
           },
           {
             h: 'Fixed price, written scope',

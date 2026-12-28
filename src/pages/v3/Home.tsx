@@ -166,7 +166,7 @@ export default function HomeV3() {
               <div className="v3-figure" style={{ borderRadius: 0, aspectRatio: '3 / 2' }}><Pic name="asistanlar" alt={t('Ses ve mesaj akışlarının tek bir kuyrukta birleştiği minyatür model', 'A miniature model where voice and message streams join one queue')} /></div>
               <div style={{ padding: '18px 22px 22px', display: 'grid', gap: 8 }}>
                 <strong className="v3-h3">{t('AI telefon ve WhatsApp asistanı', 'AI phone and WhatsApp assistant')}</strong>
-                <p>{t(`Mesai dışında da telefonu açar, mesajlara cevap verir, randevu alır. Telefon asistanı ${formatPrice(p.voice.setupFee, region)} kurulumla başlar; dakika paketleri bitene kadar geçerlidir.`, `Answers calls and messages after hours and takes bookings. The phone assistant starts with a ${formatPrice(p.voice.setupFee, region)} setup; minute packs last until you use them.`)}</p>
+                <p>{t(`Mesai dışında da telefonu açar, mesajlara cevap verir, randevu alır. Telefon asistanı ${formatPrice(p.voice.setupFee, region)} kurulumla başlar; dakika paketleri aylıktır.`, `Answers calls and messages after hours and takes bookings. The phone assistant starts with a ${formatPrice(p.voice.setupFee, region)} setup; minute packs are monthly.`)}</p>
                 <span className="v3-more">{t('Nasıl çalışır →', 'How it works →')}</span>
               </div>
             </a>

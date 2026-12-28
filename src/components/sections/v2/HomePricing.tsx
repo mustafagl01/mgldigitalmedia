@@ -27,8 +27,8 @@ export function HomePricing() {
       headTR: 'Telefon asistanı, tek seferlik kurulum',
       headEN: 'Phone assistant, one-off setup',
       priceLabel: formatPrice(p.voice.setupFee, region),
-      subTR: `Dakikalar paketle alınır ve bitene kadar sizindir: ${firstPack?.units} dakika ${formatPrice(firstPack?.price ?? 0, region)}. WhatsApp asistanında kurulum yok; aylık ${formatPrice(p.whatsapp.price, region)} artı AI yanıtı başına ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)}.`,
-      subEN: `Minutes come in packs and stay yours until used: ${firstPack?.units} minutes for ${formatPrice(firstPack?.price ?? 0, region)}. The WhatsApp assistant has no setup fee; ${formatPrice(p.whatsapp.price, region)} a month plus ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)} per AI reply.`,
+      subTR: `Dakikalar aylık paketle alınır: ayda ${firstPack?.units} dakika ${formatPrice(firstPack?.price ?? 0, region)}. Kullanılmayan dakikalar sonraki aya devretmez. WhatsApp asistanında kurulum yok; aylık ${formatPrice(p.whatsapp.price, region)} artı AI yanıtı başına ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)}.`,
+      subEN: `Minutes come in monthly packs: ${firstPack?.units} minutes for ${formatPrice(firstPack?.price ?? 0, region)} a month. Unused minutes do not carry over. The WhatsApp assistant has no setup fee; ${formatPrice(p.whatsapp.price, region)} a month plus ${formatUnitRate(p.whatsapp.usageRate ?? 0, region)} per AI reply.`,
       href: '/pricing/local#asistan',
     },
     {

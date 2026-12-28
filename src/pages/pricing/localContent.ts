@@ -91,16 +91,16 @@ export const ASSISTANTS: LocalTierContent[] = [
 export const LOCAL_FAQS = {
   tr: [
     { question: 'Reklam bütçesi ücrete dahil mi?', answer: 'Hayır. Reklam bütçesi doğrudan Meta veya Google’a, kendi kartınızdan ödenir. Yönetim ücreti sabittir; bütçe üzerinden yüzde alınmaz.' },
-    { question: 'Sözleşme süresi var mı?', answer: 'Reklam yönetimi ve WhatsApp asistanı aylıktır, istediğiniz zaman durdurabilirsiniz. Telefon asistanında süre taahhüdü yoktur; dakikanız bitince yeni paket alırsınız. Web sitesi tek seferlik satın alınır ve sizin olur.' },
+    { question: 'Sözleşme süresi var mı?', answer: 'Reklam yönetimi ve WhatsApp asistanı aylıktır, istediğiniz zaman durdurabilirsiniz. Telefon asistanının dakika paketi de aylıktır; sonraki ay başlamadan iptal edebilirsiniz. Web sitesi tek seferlik satın alınır ve sizin olur.' },
     { question: 'Yıllık ücret neleri kapsar?', answer: 'Web sitelerinde yıllık ücret barındırma, SSL, güvenlik güncellemeleri ve bakımı kapsar. Ayrı bir bakım paketi gerekmez.' },
-    { question: 'Dakika ve yanıt paketleri nasıl işler?', answer: 'Sesli asistanda dakika, WhatsApp asistanında AI yanıtı ön ödemeli paketle yüklenir. Paketler bitene kadar geçerlidir, ay sonunda yanmaz. WhatsApp asistanını paket almadan da kullanabilirsiniz; o zaman standart birim fiyat uygulanır.' },
-    { question: 'Sesli ve WhatsApp asistanını birlikte alırsam?', answer: 'İkisi ayrı fiyatlanır. Telefon asistanında kurulum ve dakika paketi, WhatsApp asistanında aylık ücret ve yanıt kullanımı vardır.' },
+    { question: 'Dakika ve yanıt paketleri nasıl işler?', answer: 'Sesli asistanda dakikalar aylık paketle alınır. Paket her ay banka havalesiyle yenilenir, otomatik çekim yapılmaz; kullanılmayan dakikalar sonraki aya devretmez. WhatsApp asistanında AI yanıtı ön ödemeli paketle yüklenir; yanıt paketleri bitene kadar geçerlidir, ay sonunda yanmaz. WhatsApp asistanını paket almadan da kullanabilirsiniz; o zaman standart birim fiyat uygulanır.' },
+    { question: 'Sesli ve WhatsApp asistanını birlikte alırsam?', answer: 'İkisi ayrı fiyatlanır. Telefon asistanında kurulum ve aylık dakika paketi, WhatsApp asistanında aylık ücret ve yanıt kullanımı vardır.' },
   ],
   en: [
     { question: 'Is the ad budget included?', answer: 'No. Your ad budget is paid directly to Meta or Google from your own card. The management fee is flat; we take no percentage of your spend.' },
-    { question: 'Is there a contract term?', answer: 'Ads management and the WhatsApp assistant are monthly and can be stopped any time. The phone assistant has no fixed term; you buy another pack when your minutes run out. A website is a one-off purchase and it is yours.' },
+    { question: 'Is there a contract term?', answer: 'Ads management and the WhatsApp assistant are monthly and can be stopped any time. The phone assistant minute pack is monthly too; you can cancel before the next month starts. A website is a one-off purchase and it is yours.' },
     { question: 'What does the yearly fee cover?', answer: 'For websites, the yearly fee covers hosting, SSL, security updates and maintenance. No separate care plan is needed.' },
-    { question: 'How do minute and reply bundles work?', answer: 'Voice minutes and WhatsApp AI replies are loaded with prepaid bundles. Bundles stay valid until used up; they do not expire at the end of the month. You can also use the WhatsApp assistant without a bundle at the standard unit rate.' },
-    { question: 'What if I take both the voice and WhatsApp assistant?', answer: 'They are priced separately. The phone assistant is setup plus minute packs; the WhatsApp assistant is a monthly fee plus replies.' },
+    { question: 'How do minute and reply bundles work?', answer: 'Voice minutes come in monthly packs. You renew each month by bank transfer, nothing is taken automatically, and unused minutes do not carry over. WhatsApp AI replies are loaded with prepaid bundles; reply bundles stay valid until used up and do not expire at the end of the month. You can also use the WhatsApp assistant without a bundle at the standard unit rate.' },
+    { question: 'What if I take both the voice and WhatsApp assistant?', answer: 'They are priced separately. The phone assistant is setup plus a monthly minute pack; the WhatsApp assistant is a monthly fee plus replies.' },
   ],
 };

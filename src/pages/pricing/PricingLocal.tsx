@@ -42,7 +42,7 @@ export default function PricingLocal({ mode = 'webads' }: { mode?: Mode }) {
         title={`${title} · MGL`}
         description={showWeb
           ? (isEN ? 'Websites with the first year of hosting included and flat-fee Meta and Google ads management, for businesses of any size.' : 'İlk yıl barındırması dahil web siteleri ve sabit ücretli Meta ve Google reklam yönetimi; her ölçekteki işletme için.')
-          : (isEN ? 'An AI receptionist that answers calls and a WhatsApp assistant that replies 24/7, takes bookings and hands over to you. Bundles never expire.' : 'Telefonu açan AI resepsiyon ve 7/24 cevap veren WhatsApp asistanı: randevu alır, gerektiğinde size devreder. Paketler bitene kadar geçerli.')}
+          : (isEN ? 'An AI receptionist that answers calls and a WhatsApp assistant that replies 24/7, takes bookings and hands over to you. Monthly minute packs; reply bundles never expire.' : 'Telefonu açan AI resepsiyon ve 7/24 cevap veren WhatsApp asistanı: randevu alır, gerektiğinde size devreder. Dakika paketleri aylık; yanıt paketleri yanmaz.')}
         path={path}
         locale={isEN ? 'en_GB' : 'tr_TR'}
         keywords={showWeb
@@ -68,7 +68,7 @@ export default function PricingLocal({ mode = 'webads' }: { mode?: Mode }) {
             <p className="v3-lede">
               {showWeb
                 ? (isEN ? 'Websites and ads management at fixed prices. What is included, and third-party costs such as domains and email, are written down before work starts.' : 'Web sitesi ve reklam yönetimi sabit fiyatla. Neyin dahil olduğu ve domain, e-posta gibi üçüncü taraf ücretleri işe başlamadan yazılı belirtilir.')
-                : (isEN ? 'The phone assistant is a one-off setup plus minute packs; the WhatsApp assistant is a small monthly fee plus replies. The assistant takes bookings and orders and hands the conversation to you whenever you want.' : 'Telefon asistanı tek seferlik kurulum ve dakika paketiyle, WhatsApp asistanı küçük bir aylık ücret ve yanıt paketiyle çalışır. Asistan randevu ve sipariş alır, istediğiniz an konuşmayı size devreder.')}
+                : (isEN ? 'The phone assistant is a one-off setup plus a monthly minute pack; the WhatsApp assistant is a small monthly fee plus replies. The assistant takes bookings and orders and hands the conversation to you whenever you want.' : 'Telefon asistanı tek seferlik kurulum ve aylık dakika paketiyle, WhatsApp asistanı küçük bir aylık ücret ve yanıt paketiyle çalışır. Asistan randevu ve sipariş alır, istediğiniz an konuşmayı size devreder.')}
             </p>
             {showWeb && (
               <div className="v3-btns">
@@ -117,8 +117,8 @@ export default function PricingLocal({ mode = 'webads' }: { mode?: Mode }) {
           <h2 style={h2}>{isEN ? 'AI assistants' : 'AI asistanlar'}</h2>
           <p style={lede}>
             {isEN
-              ? 'Usage is loaded with prepaid bundles; unused minutes and replies never expire.'
-              : 'Kullanım ön ödemeli paketlerle yüklenir; kalan dakika ve yanıtlar yanmaz, bitene kadar kullanılır.'}
+              ? 'Usage is loaded with prepaid bundles: monthly packs for phone minutes, and reply bundles for WhatsApp that never expire.'
+              : 'Kullanım ön ödemeli paketlerle yüklenir: telefon dakikaları aylık paketle, WhatsApp yanıtları bitene kadar geçerli paketle.'}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(320px,100%),1fr))', gap: '1rem' }}>
             {ASSISTANTS.map((t) => (
@@ -233,7 +233,7 @@ function AssistantCard({ t, pricing, region, isEN, wa }: { t: LocalTierContent }
         </div>
         <div style={{ fontSize: '0.86rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
           {product === 'voice'
-            ? (isEN ? `Order printer ${formatPrice(pricing.thermalPrinterPrice, region)}, only if you want one · then a minute pack` : `Sipariş yazıcısı isterseniz ${formatPrice(pricing.thermalPrinterPrice, region)} · sonra dakika paketi`)
+            ? (isEN ? `Order printer ${formatPrice(pricing.thermalPrinterPrice, region)}, only if you want one · then a monthly minute pack` : `Sipariş yazıcısı isterseniz ${formatPrice(pricing.thermalPrinterPrice, region)} · sonra aylık dakika paketi`)
             : (isEN ? 'No setup fee' : 'Kurulum ücreti yok')}
           {tier.usageRate != null && ` · ${isEN ? 'without a bundle' : 'paketsiz'} ${formatUnitRate(tier.usageRate, region)} / ${unit}`}
         </div>
@@ -242,18 +242,28 @@ function AssistantCard({ t, pricing, region, isEN, wa }: { t: LocalTierContent }
       {t.excluded && <CheckList items={t.excluded[lang].map((x) => `${isEN ? 'Not included' : 'Dahil değil'}: ${x}`)} muted />}
 
       <div>
-        <div style={{ ...eyebrow, marginBottom: '0.4rem' }}>{isEN ? `Prepaid ${unitPlural} · never expire` : `Ön ödemeli ${unitPlural} · kalanı yanmaz`}</div>
+        <div style={{ ...eyebrow, marginBottom: '0.4rem' }}>{product === 'voice'
+            ? (isEN ? 'Monthly minute packs' : 'Aylık dakika paketleri')
+            : (isEN ? 'Prepaid replies · never expire' : 'Ön ödemeli yanıt · kalanı yanmaz')}</div>
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.86rem', color: 'var(--ink)' }}>
           <tbody>
             {packs.map((p) => (
               <tr key={p.key} style={{ borderTop: '1px solid var(--border)' }}>
                 <td style={{ padding: '0.4rem 0' }}>{p.units.toLocaleString(isEN ? 'en-GB' : 'tr-TR')} {unitPlural}</td>
-                <td style={{ padding: '0.4rem 0', textAlign: 'right', fontWeight: 700 }}>{formatPrice(p.price, region)}</td>
-                <td style={{ padding: '0.4rem 0 0.4rem 0.75rem', textAlign: 'right', color: 'var(--muted)' }}>{formatUnitRate(p.unitRate, region)} / {unit}</td>
+                <td style={{ padding: '0.4rem 0', textAlign: 'right', fontWeight: 700 }}>{formatPrice(p.price, region)}{product === 'voice' ? (isEN ? ' / month' : ' / ay') : ''}</td>
+                {/* sesli pakette dakika fiyatı gösterilmez (kullanıcı kararı, 2026-12-28) */}
+                {product !== 'voice' && <td style={{ padding: '0.4rem 0 0.4rem 0.75rem', textAlign: 'right', color: 'var(--muted)' }}>{formatUnitRate(p.unitRate, region)} / {unit}</td>}
               </tr>
             ))}
           </tbody>
         </table>
+        {product === 'voice' && (
+          <p style={{ color: 'var(--muted)', fontSize: '0.8rem', lineHeight: 1.55, margin: '0.5rem 0 0' }}>
+            {isEN
+              ? 'Renewed each month by bank transfer; nothing is taken automatically. Cancel before the next month starts. Unused minutes do not carry over.'
+              : 'Paket her ay banka havalesiyle yenilenir, otomatik çekim yapılmaz. Sonraki ay başlamadan iptal edebilirsiniz. Kullanılmayan dakikalar sonraki aya devretmez.'}
+          </p>
+        )}
       </div>
       <div style={{ marginTop: 'auto' }}>
         <PrimaryButton href={wa}>{isEN ? 'Ask on WhatsApp' : 'WhatsApp’tan yazın'}</PrimaryButton>

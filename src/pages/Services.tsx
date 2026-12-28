@@ -62,8 +62,8 @@ const services: Service[] = [
     nameTR: 'Sesli AI Asistanı', nameEN: 'Voice AI Assistant', packageKey: 'voice', detailsPath: '/sesli-ai',
     descriptionTR: 'Çağrıları doğal sesle karşılar, sık soruları yanıtlar ve görüşme özetini ekibinize iletir.',
     descriptionEN: 'Answers calls naturally, handles common questions and sends a call summary to your team.',
-    featuresTR: ['Tek seferlik kurulum (termal yazıcı dahil)', 'Bağlanan dakika kadar kullanım', 'Görüşme özeti ve tam metin', 'Gerektiğinde insana yönlendirme'],
-    featuresEN: ['One-off setup (thermal printer included)', 'Usage billed by connected minute', 'Call summary and transcript', 'Human handoff when required'],
+    featuresTR: ['Tek seferlik kurulum, isteğe bağlı sipariş yazıcısı', 'Aylık dakika paketi', 'Görüşme özeti ve tam metin', 'Gerektiğinde insana yönlendirme'],
+    featuresEN: ['One-off setup, order printer optional', 'Monthly minute pack', 'Call summary and transcript', 'Human handoff when required'],
   },
   {
     id: 'n8n', category: 'systems', icon: Workflow,
@@ -185,7 +185,7 @@ export default function Services() {
                   <div className="service-card__price">
                     <div><small>{isTR ? 'Kurulum' : 'Setup'}</small><strong>{tier.setupFee === 0 ? (isTR ? 'Ücretsiz' : 'Free') : tier.priceFrom ? formatFrom(tier.setupFee, region, !isTR) : formatPrice(tier.setupFee, region)}</strong></div>
                     {tier.price > 0 && <div><small>{tier.priceUnit === 'year' ? (isTR ? 'Yıllık' : 'Yearly') : (isTR ? 'Aylık' : 'Monthly')}</small><strong>{formatPrice(tier.price, region)}</strong></div>}
-                    {service.packageKey === 'voice' && pricing.creditPacks.filter((x) => x.product === 'voice').slice(0, 1).map((x) => <div key={x.key}><small>{x.units} {isTR ? 'dakika' : 'minutes'}</small><strong>{formatPrice(x.price, region)}</strong></div>)}
+                    {service.packageKey === 'voice' && pricing.creditPacks.filter((x) => x.product === 'voice').slice(0, 1).map((x) => <div key={x.key}><small>{x.units} {isTR ? 'dakika / ay' : 'minutes / month'}</small><strong>{formatPrice(x.price, region)}</strong></div>)}
                     {tier.usageRate != null && <div><small>{isTR ? 'Kullanım' : 'Usage'}</small><strong>{formatUnitRate(tier.usageRate, region)} / {tier.usageUnit === 'minute' ? (isTR ? 'dk' : 'min') : (isTR ? 'AI yanıtı' : 'AI reply')}</strong></div>}
                   </div>
                 ) : (

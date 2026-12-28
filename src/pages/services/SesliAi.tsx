@@ -19,7 +19,7 @@ const FAQS_TR = [
   { question: 'Çalışma saatleri dışındaki aramaları karşılayabilir mi?', answer: 'Evet. Mesai dışı aramalar AI asistan tarafından karşılanır, randevu alınır veya ertesi gün için kayıt tutulur.' },
   { question: 'Müşteriler robotla konuştuğunu anlıyor mu?', answer: 'ElevenLabs sesiyle oldukça doğal konuşma üretilir. Yasal ve etik açıdan aramanın başında "AI asistanla konuşuyorsunuz" bilgisi verilmesini öneriyoruz.' },
   { question: 'Mevcut telefon numaram korunur mu?', answer: 'Evet. Mevcut +90 numaranıza yönlendirme yapılır; müşteriler aynı numarayı aramaya devam eder.' },
-  { question: 'Ücretlendirme nasıl?', answer: `Kurulum ${formatPrice(TR.packages.voice.setupFee, 'TR')}, bir kez ödenir. Sipariş yazıcısı isterseniz ${formatPrice(TR.thermalPrinterPrice, 'TR')}. Dakikalar paketle alınır ve bitene kadar geçerlidir: ${LIST_TR}. Ses, telefon ve AI model/API maliyeti dakika fiyatına dahildir.` },
+  { question: 'Ücretlendirme nasıl?', answer: `Kurulum ${formatPrice(TR.packages.voice.setupFee, 'TR')}, bir kez ödenir. Sipariş yazıcısı isterseniz ${formatPrice(TR.thermalPrinterPrice, 'TR')}. Dakikalar aylık paketle alınır: ayda ${LIST_TR}. Paket her ay banka havalesiyle yenilenir, otomatik çekim yapılmaz; sonraki ay başlamadan iptal edebilirsiniz. Kullanılmayan dakikalar sonraki aya devretmez. Ses, telefon ve AI model/API maliyeti dakika fiyatına dahildir.` },
 ];
 
 const FAQS_EN = [
@@ -29,7 +29,7 @@ const FAQS_EN = [
   { question: 'Can it handle after-hours calls?', answer: 'Yes. After-hours calls are handled by the AI agent — appointments booked, information given, or messages logged for follow-up.' },
   { question: 'Will callers know they\'re talking to AI?', answer: 'ElevenLabs produces very natural speech. We recommend (and configure) the agent to identify itself as AI at the start of the call — both ethically and legally.' },
   { question: 'Can I keep my existing phone number?', answer: 'Yes. Call forwarding is set up from your existing number, so customers keep calling the same number they know.' },
-  { question: 'How is it priced?', answer: `Setup is ${formatPrice(GB.packages.voice.setupFee, 'GB')}, paid once. An order printer is ${formatPrice(GB.thermalPrinterPrice, 'GB')} if you want one. Minutes come in packs that last until you use them: ${LIST_GB}. Voice, telephony and AI model/API usage are included in the minutes.` },
+  { question: 'How is it priced?', answer: `Setup is ${formatPrice(GB.packages.voice.setupFee, 'GB')}, paid once. An order printer is ${formatPrice(GB.thermalPrinterPrice, 'GB')} if you want one. Minutes come in monthly packs: ${LIST_GB}, each per month. You renew by bank transfer, nothing is taken automatically, and you can cancel before the next month starts. Unused minutes do not carry over. Voice, telephony and AI model/API usage are included in the minutes.` },
 ];
 
 const PROCESS_TR = [
@@ -68,8 +68,8 @@ export default function SesliAi() {
     offers: [
       { name: 'Sesli AI Kurulumu', price: TR.packages.voice.setupFee, priceCurrency: 'TRY' },
       { name: 'Voice AI Setup', price: GB.packages.voice.setupFee, priceCurrency: 'GBP' },
-      ...PACKS_TR.map((x) => ({ name: `Sesli AI, ${x.units} dakika`, price: x.price, priceCurrency: 'TRY' })),
-      ...PACKS_GB.map((x) => ({ name: `Voice AI, ${x.units} minutes`, price: x.price, priceCurrency: 'GBP' })),
+      ...PACKS_TR.map((x) => ({ name: `Sesli AI, aylık ${x.units} dakika`, price: x.price, priceCurrency: 'TRY' })),
+      ...PACKS_GB.map((x) => ({ name: `Voice AI, ${x.units} minutes per month`, price: x.price, priceCurrency: 'GBP' })),
     ],
   });
 
@@ -83,8 +83,8 @@ export default function SesliAi() {
         }
         description={
           isEN
-            ? `Managed voice assistant powered by Retell AI. ${formatPrice(GB.packages.voice.setupFee, 'GB')} one-off setup, minute packs from ${formatPrice(PACKS_GB[0].price, 'GB')} that last until used.`
-            : `Retell AI destekli yönetilen sesli asistan. Tek seferlik kurulum ${formatPrice(TR.packages.voice.setupFee, 'TR')}, dakika paketleri ${formatPrice(PACKS_TR[0].price, 'TR')} ile başlar ve bitene kadar geçerlidir.`
+            ? `Managed voice assistant powered by Retell AI. ${formatPrice(GB.packages.voice.setupFee, 'GB')} one-off setup, monthly minute packs from ${formatPrice(PACKS_GB[0].price, 'GB')} a month.`
+            : `Retell AI destekli yönetilen sesli asistan. Tek seferlik kurulum ${formatPrice(TR.packages.voice.setupFee, 'TR')}, aylık dakika paketleri ${formatPrice(PACKS_TR[0].price, 'TR')} ile başlar.`
         }
         path="/sesli-ai"
         locale={isEN ? 'en_GB' : 'tr_TR'}
@@ -201,7 +201,7 @@ export default function SesliAi() {
                       ['Availability', '24/7/365', 'Working hours only'],
                       ['Response time', '< 1.5 seconds', 'Variable, after rings'],
                       ['Simultaneous calls', 'Scales with plan capacity', 'Usually 1 per person'],
-                      ['Cost', `${formatPrice(GB.packages.voice.setupFee, 'GB')} once, then minute packs`, '£1,500-2,500+ a month'],
+                      ['Cost', `${formatPrice(GB.packages.voice.setupFee, 'GB')} once, then from ${formatPrice(PACKS_GB[0].price, 'GB')} a month`, '£1,500-2,500+ a month'],
                       ['Sick days / holidays', 'None', 'Yes'],
                       ['Consistency', 'Follows the approved call flow', 'Varies by person and workload'],
                     ]
@@ -209,7 +209,7 @@ export default function SesliAi() {
                       ['Müsaitlik', '7/24/365', 'Sadece mesai saatleri'],
                       ['Yanıt süresi', '< 1.5 saniye', 'Değişken, zil sonrası'],
                       ['Eş zamanlı arama', 'Paket kapasitesiyle ölçeklenir', 'Genellikle kişi başına 1'],
-                      ['Maliyet', `${formatPrice(TR.packages.voice.setupFee, 'TR')} bir kez, sonra dakika paketi`, 'Ücret ve çalışma modeline göre değişir'],
+                      ['Maliyet', `${formatPrice(TR.packages.voice.setupFee, 'TR')} bir kez, sonra aylık ${formatPrice(PACKS_TR[0].price, 'TR')} ile başlar`, 'Ücret ve çalışma modeline göre değişir'],
                       ['Hastalık/izin', 'Yok', 'Var'],
                       ['Tutarlılık', 'Onaylı görüşme akışını izler', 'Kişiye ve yoğunluğa göre değişir'],
                     ]

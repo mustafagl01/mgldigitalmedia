@@ -20,9 +20,13 @@
  *   3) Kullanım — kontör: sesli dakika, WhatsApp AI yanıtı
  *
  * 2026-12-27, kullanıcı talimatı: SESLİ ASİSTANDA AYLIK BEDEL YOK. Kurulum £200, sipariş yazıcısı
- * isteğe bağlı £200, üç dakika paketi (200 / 500 / 1.000), bitene kadar geçerli. www.mglsystems.uk ile
+ * isteğe bağlı £200, üç farklı dakika paketi (200 / 500 / 1.000). www.mglsystems.uk ile
  * aynı olmalı. £9,90 aylık yalnız WhatsApp asistanında kaldı. TL: £200 = 12.999 ₺ (web paketinde onaylı
  * eşleşme), 200 dakika = 3.200 ₺ (yürürlükteki 16 ₺/dakika tarifesi).
+ *
+ * 2026-12-28, kullanıcı talimatı: dakika paketleri AYLIK. GB: 200 dk £60, 500 dk £140, 1.000 dk £260
+ * (ayda). Her ay banka havalesiyle yenilenir, otomatik çekim yok, sonraki ay başlamadan iptal edilir,
+ * kullanılmayan dakika devretmez. TL tutarları aynı kaldı (aylık). WhatsApp yanıt paketleri süresizdir.
  *
  * Kur: £1 = 65 ₺ (yalnızca önceden onaylanmış kalemler için geçerli).
  */
@@ -109,7 +113,7 @@ export type PackageTier = {
   enterpriseNote?: { tr: string; en: string };
 };
 
-/** Kontör paketi — hacimle birim fiyat düşer. */
+/** Kontör paketi — hacimle birim fiyat düşer. Sesli paketler aylık, WhatsApp yanıt paketleri süresiz. */
 export type CreditPack = {
   key: string;
   product: 'voice' | 'whatsapp';
@@ -385,14 +389,14 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
   GB: {
     region: 'GB',
     currency: { code: 'GBP', symbol: '£', locale: 'en-GB' },
-    pricePerMinute: 0.25,
+    pricePerMinute: 0.3,
     monthlyEmployerCost: 2200,
     thermalPrinterPrice: 200,
     packages: GB_PACKAGES,
     creditPacks: [
-      { key: 'voice-200', product: 'voice', units: 200, price: 50, unitRate: 0.25, name: 'First pack' },
-      { key: 'voice-500', product: 'voice', units: 500, price: 115, unitRate: 0.23, name: 'Starter' },
-      { key: 'voice-1000', product: 'voice', units: 1000, price: 210, unitRate: 0.21, name: 'Busy' },
+      { key: 'voice-200', product: 'voice', units: 200, price: 60, unitRate: 0.3, name: 'First pack' },
+      { key: 'voice-500', product: 'voice', units: 500, price: 140, unitRate: 0.28, name: 'Starter' },
+      { key: 'voice-1000', product: 'voice', units: 1000, price: 260, unitRate: 0.26, name: 'Busy' },
       { key: 'wa-5000', product: 'whatsapp', units: 5000, price: 29, unitRate: 0.0058, name: 'Starter' },
       { key: 'wa-10000', product: 'whatsapp', units: 10000, price: 49, unitRate: 0.0049, name: 'Busy' },
       { key: 'wa-20000', product: 'whatsapp', units: 20000, price: 89, unitRate: 0.00445, name: 'Volume' },
