@@ -110,13 +110,15 @@ def currency_clean(page, country, tag):
     check(not hit, f"{tag}: diğer para birimi görünüyor: {blob[max(0, hit.start()-40):hit.end()+20] if hit else ''}")
 
 def tap(page, selector):
-    # Alt çubuk sabit olduğu için hedef önce ekranın ortasına kaydırılır (ziyaretçi de öyle yapar).
-    page.eval_on_selector(selector, "e => e.scrollIntoView({block: 'center', behavior: 'instant'})")
+    # Alt çubuk ve çerez penceresi sabit; hedef önce üst başlığın hemen altına kaydırılır (ziyaretçi de öyle yapar).
+    page.eval_on_selector(selector, "e => window.scrollBy({top: e.getBoundingClientRect().top - 140, behavior: 'instant'})")
     page.click(selector)
 
 def fill(page):
-    for item in ['teklif', 'hatirlatma', 'reklamtalep', 'bulma', 'mail', 'baska', 'meta', 'google', 'whatsapp', 'telefon', 'entegre']:
+    for item in ['whatsapp', 'instagram', 'telefon', 'reklamtalep', 'hatirlatma', 'yorum', 'bulma', 'mail', 'meta', 'google', 'entegre']:
         tap(page, f'[data-item="{item}"] .pick-add')
+    for item in ['teklif', 'stok', 'baska']:
+        tap(page, f'.pick-chip[data-item="{item}"]')
     tap(page, '[data-item="telefon"] label')
 
 with sync_playwright() as p:
@@ -150,10 +152,10 @@ with sync_playwright() as p:
     ctx.close()
 
     # Pakete geçiş önerisi
-    ctx, page, _ = open_page(browser, 'TR', 390, '/fiyatlandirma/?s=teklif,hatirlatma,bulma,mail,whatsapp')
+    ctx, page, _ = open_page(browser, 'TR', 390, '/fiyatlandirma/?s=teklif,hatirlatma,reklamtalep,bulma,mail,whatsapp')
     page.click('.pick-basket__toggle')
     page.click('.pick-suggest button')
-    check(page.locator('[data-item="teklif"] .pick-included').count() == 1, 'öneri: pakete geçmedi')
+    check(page.locator('.pick-chip[data-item="teklif"]:disabled').count() == 1, 'öneri: pakete geçmedi')
     check('₺9.900' in page.inner_text('.pick-totals'), 'öneri: paket toplamı yanlış')
     ctx.close()
 
@@ -162,9 +164,11 @@ with sync_playwright() as p:
         tag = f"paket {country} {width}"
         ctx, page, errors = open_page(browser, country, width, '/fiyatlandirma/?s=paket,meta')
         card = page.inner_text('[data-item="paket"]')
-        for part in (['₺109.800', '₺14.429', '₺9.800', '₺4.529'] if country == 'TR' else ['£3,098', '£475.90', '£148', '£76.90']):
+        for part in (['₺10.629', '₺100.000', '₺9.900'] if country == 'TR' else ['£169.90', '£1,500', '£150']):
             check(part in card, f'{tag}: kartta {part} yok')
-        total = '₺14.900' if country == 'TR' else '£474'
+        check(re.search('Teklif hazırlama dahil|Quote preparation included', card), f'{tag}: "teklif hazırlama dahil" yok')
+        check(not re.search('Kazanç|You save|77\\.997|£1,200', card), f'{tag}: kurulum kazancı iddiası var')
+        total = '₺14.900' if country == 'TR' else '£225'
         check(total in page.inner_text('.pick-totals'), f'{tag}: meta toplamı yanlış')
         check(page.locator('[data-item="meta"] .pick-was').count() == 1, f'{tag}: üstü çizili fiyat yok')
         if width < 1000:
@@ -174,7 +178,7 @@ with sync_playwright() as p:
         if width < 1000:
             page.click('.pick-basket__toggle')
         tap(page, '[data-item="google"] .pick-add')
-        check(('₺18.400' if country == 'TR' else '£514') in page.inner_text('.pick-totals'), f'{tag}: meta+google toplamı yanlış')
+        check(('₺18.400' if country == 'TR' else '£265') in page.inner_text('.pick-totals'), f'{tag}: meta+google toplamı yanlış')
         measure(page, tag + ' meta+google')
         page.goto(BASE + '/fiyatlandirma/?s=teklif,hatirlatma,reklamtalep,bulma,mail,whatsapp', wait_until='networkidle')
         page.wait_for_selector('.pick-item')
@@ -240,6 +244,24 @@ with sync_playwright() as p:
         page.screenshot(path=str(OUT / f'{name}-sepet.png'))
         ctx.close()
 
+    # Bölüm görüntüleri (390 TL, uzun ekran) ve özel işli sepet
+    ctx, page, errors = open_page(browser, 'TR', 390, '/fiyatlandirma/', 1500)
+    page.click('.cookie-consent .btn-ghost')
+    for name, group in [('1-sabit', 'asistan'), ('1-sabit-otomasyon', 'otomasyon'), ('2-paket', 'paket'), ('3-ozel', 'ozel')]:
+        page.evaluate(f"document.querySelector('[data-group=\"{group}\"]').scrollIntoView({{block: 'start', behavior: 'instant'}})")
+        page.evaluate("window.scrollBy({top: -80, behavior: 'instant'})")
+        page.wait_for_timeout(500)
+        page.screenshot(path=str(OUT / f'390-TL-{name}.png'))
+    page.set_viewport_size({'width': 390, 'height': 844})
+    for selector in ['[data-item="whatsapp"] .pick-add', '.pick-chip[data-item="stok"]']:
+        tap(page, selector)
+    page.click('.pick-basket__toggle'); page.wait_for_timeout(300)
+    page.screenshot(path=str(OUT / '390-TL-sepet-ozel.png'))
+    check('toplama dahil değil' in page.inner_text('.pick-totals'), 'özel iş: toplam notu yok')
+    check('Stok azalınca' in urllib.parse.unquote(page.get_attribute('.pick-send', 'href')), 'özel iş: mesajda yok')
+    check('s=whatsapp,stok' in urllib.parse.unquote(page.url), 'özel iş: paylaşım adresinde yok')
+    ctx.close()
+
     # Ekran görüntüleri
     for name, country, width, path in [
         ('390-TL', 'TR', 390, '/fiyatlandirma/'), ('390-GBP', 'GB', 390, '/en/fiyatlandirma/'),
@@ -247,7 +269,7 @@ with sync_playwright() as p:
     ]:
         ctx, page, _ = open_page(browser, country, width, path, 844 if width < 1000 else 900)
         page.click('.cookie-consent .btn-ghost')
-        for item in ['teklif', 'meta', 'google', 'entegre']:
+        for item in ['whatsapp', 'meta', 'google', 'entegre']:
             tap(page, f'[data-item="{item}"] .pick-add')
         page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
         page.wait_for_timeout(800)

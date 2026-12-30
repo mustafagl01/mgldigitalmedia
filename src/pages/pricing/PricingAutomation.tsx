@@ -10,7 +10,6 @@ const READY_SLUGS = ['talep-yakalama', 'randevu-hatirlatma', 'odeme-takibi', 'ev
 
 const TIER_LABELS: Partial<Record<PackageTierKey, { tr: string; en: string }>> = {
   automation: { tr: 'Hazır otomasyon', en: 'Ready-made' },
-  'automation-connected': { tr: 'Bağlantılı', en: 'Connected' },
   'automation-complex': { tr: 'Kapsamlı', en: 'Complex' },
   'automation-custom': { tr: 'Özel', en: 'Custom' },
 };
@@ -54,8 +53,8 @@ export default function PricingAutomation() {
       <Seo
         title={isEN ? 'Automation Plans · MGL' : 'Otomasyon Paketleri · MGL'}
         description={isEN
-          ? 'Automation for businesses of any size and sector: Ready-made, Connected, Complex and Custom plans.'
-          : 'Her sektör ve ölçekteki işletme için otomasyon: Hazır, Bağlantılı, Kapsamlı ve Özel paketler.'}
+          ? 'Automation for businesses of any size and sector: Ready-made, Complex and Custom plans.'
+          : 'Her sektör ve ölçekteki işletme için otomasyon: Hazır, Kapsamlı ve Özel paketler.'}
         path="/otomasyon"
         locale={isEN ? 'en_GB' : 'tr_TR'}
         keywords={isEN
@@ -136,8 +135,8 @@ export default function PricingAutomation() {
           <h2 style={h2}>{isEN ? 'Plans' : 'Paketler'}</h2>
           <p style={lede}>
             {isEN
-              ? 'Choose by the tools you use, not by the size of your company. Setup is one-off; the monthly fee covers hosting, monitoring, fixes and support.'
-              : 'Şirketinizin büyüklüğüne değil, kullandığınız araçlara göre seçin. Kurulum tek seferliktir; aylık ücrete barındırma, izleme, arıza müdahalesi ve destek dahildir.'}
+              ? 'Choose by the tools you use, not by the size of your company. Setup is one-off; the monthly fee covers hosting, monitoring, fixes and support. Usage fees such as AI and messages are paid by you.'
+              : 'Şirketinizin büyüklüğüne değil, kullandığınız araçlara göre seçin. Kurulum tek seferliktir; aylık ücrete barındırma, izleme, arıza müdahalesi ve destek dahildir. Yapay zeka ve mesaj gibi kullanım ücretleri size aittir.'}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: '1rem', alignItems: 'stretch' }}>
             {AUTOMATION_TIERS.map((t) => {
@@ -198,8 +197,8 @@ export default function PricingAutomation() {
           <h2 style={h2}>{isEN ? 'Ready-made automations' : 'Hazır otomasyonlar'}</h2>
           <p style={lede}>
             {isEN
-              ? 'Fixed-scope systems you can choose for the Ready-made plan. Anything beyond these falls under Connected.'
-              : 'Hazır otomasyon paketinde seçebileceğiniz, kapsamı sabit sistemler. Bunların dışındaki işler Bağlantılı pakete girer.'}
+              ? 'Fixed-scope systems you can choose for the Ready-made plan. Anything beyond these falls under Custom.'
+              : 'Hazır otomasyon paketinde seçebileceğiniz, kapsamı sabit sistemler. Bunların dışındaki işler Özel pakete girer.'}
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(240px,100%),1fr))', gap: '1rem' }}>
             {READY_CATALOG[lang].map((c, i) => (

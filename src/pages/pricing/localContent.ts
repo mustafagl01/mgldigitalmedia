@@ -79,7 +79,7 @@ export const ASSISTANTS: LocalTierContent[] = [
   },
   {
     key: 'whatsapp',
-    subtitle: { tr: 'Müşteriniz WhatsApp’tan yazar, asistan cevaplar. Kurulum ücreti yok.', en: 'Your customer messages on WhatsApp, the assistant replies. No setup fee.' },
+    subtitle: { tr: 'Müşteriniz WhatsApp’tan yazar, asistan cevaplar.', en: 'Your customer messages on WhatsApp, the assistant replies.' },
     included: {
       tr: ['7/24 otomatik yanıt', 'Randevu ve sipariş alma', 'Sık sorulan soruların cevaplanması', 'Türkçe ve İngilizce', 'Canlı devralma: istediğiniz an konuşmayı siz devralırsınız'],
       en: ['24/7 automatic replies', 'Bookings and orders taken', 'FAQ handling', 'Turkish and English', 'Live takeover: step into the conversation whenever you want'],

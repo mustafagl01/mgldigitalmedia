@@ -14,7 +14,7 @@ const FAQS_TR = [
   { question: 'Hangi uygulamalarla entegre olabilir?', answer: 'Gmail, WhatsApp (Evolution API), HubSpot, Pipedrive, Zoho, Stripe, iyzico, Google Sheets, Airtable, Slack, Telegram ve 400+ uygulama. Özel REST API olan herhangi bir yazılıma da bağlanılabilir.' },
   { question: 'Teknik bilgim olmadan kullanabilir miyim?', answer: 'MGL olarak tüm tasarım, kurulum ve bakımı yapıyoruz; sizin teknik bilgiye ihtiyacınız yok. Sistemin çalışıp çalışmadığını görmek için basit bir dashboard sunuyoruz.' },
   { question: 'Bir sorun olduğunda ne yapıyorsunuz?', answer: 'Otomatik hata bildirimleri kuruyor, akış kayıtlarını inceliyor ve bakım kapsamındaki sorunları teklifinizde yazan yanıt süresine göre ele alıyoruz.' },
-  { question: 'Aylık ücret ne kadar?', answer: `En küçük paket olan Hazır otomasyon ${formatPrice(AUTOMATION_TR.setupFee, 'TR')} tek seferlik kurulum ve ${formatPrice(AUTOMATION_TR.price, 'TR')}/aydır; barındırma, izleme ve hata uyarıları dahildir. CRM bağlantılı akışlar için Bağlantılı, ERP ve belge okuma gerektiren işler için Kapsamlı paket var. Ayrıntılar fiyat sayfasında (/pricing/automation).` },
+  { question: 'Aylık ücret ne kadar?', answer: `En küçük paket olan Hazır otomasyon ${formatPrice(AUTOMATION_TR.setupFee, 'TR')} tek seferlik kurulum ve ${formatPrice(AUTOMATION_TR.price, 'TR')}/aydır; barındırma, izleme ve hata uyarıları dahildir. ERP ve belge okuma gerektiren işler için Kapsamlı paket var; CRM bağlantılı ve size özel akışlar işe göre fiyatlanır. Yapay zeka ve mesaj gibi kullanım ücretleri size aittir. Ayrıntılar fiyat sayfasında (/fiyatlandirma).` },
 ];
 
 const FAQS_EN = [
@@ -23,7 +23,7 @@ const FAQS_EN = [
   { question: 'What apps can it integrate with?', answer: 'Gmail, WhatsApp (Evolution API), HubSpot, Pipedrive, Zoho, Stripe, Google Sheets, Airtable, Slack, Telegram and 400+ more. Any custom REST API can also be integrated.' },
   { question: 'Do I need technical knowledge?', answer: 'No. MGL handles all design, setup and maintenance. We provide a simple monitoring dashboard so you can see your automations are running.' },
   { question: 'What happens if something breaks?', answer: 'We configure automated failure alerts, inspect execution logs and handle covered issues within the response window written into your proposal.' },
-  { question: 'How much does it cost?', answer: `The smallest plan, Ready-made, is a ${formatPrice(AUTOMATION_GB.setupFee, 'GB')} one-off setup plus ${formatPrice(AUTOMATION_GB.price, 'GB')}/month, including hosting, monitoring and failure alerts. Connected covers CRM-linked workflows and Complex covers ERP and document reading. Details on the pricing page (/pricing/automation).` },
+  { question: 'How much does it cost?', answer: `The smallest plan, Ready-made, is a ${formatPrice(AUTOMATION_GB.setupFee, 'GB')} one-off setup plus ${formatPrice(AUTOMATION_GB.price, 'GB')}/month, including hosting, monitoring and failure alerts. Complex covers ERP and document reading; CRM-linked and tailor-made workflows are priced to the job. Usage fees such as AI and messages are paid by you. Details on the pricing page (/fiyatlandirma).` },
 ];
 
 const PROCESS_TR = [

@@ -12,7 +12,6 @@ export default function Ureticiler() {
   const { isEN, t } = useV3();
   const { pricing, region } = useLocation();
   const cx = pricing.packages['automation-complex'];
-  const cn = pricing.packages['automation-connected'];
 
   const faqs = [
     { q: t('Teklif hazırlama otomasyonu nedir?', 'What is quote preparation automation?'), a: t('Müşteriden gelen dağınık talep listesini (e-posta, Excel, PDF veya WhatsApp) okuyup ürün kodlarınız, stok ve fiyat listenizle eşleyen, eksikleri işaretleyen ve onayınıza taslak teklif hazırlayan bir iş akışıdır. Fiyat ve gönderim kararı ekibinizde kalır.', 'A workflow that reads messy request lists (email, Excel, PDF or WhatsApp), matches them to your product codes, stock and price list, flags gaps and prepares a draft quote for your approval. Pricing and sending stay with your team.') },
@@ -79,14 +78,14 @@ export default function Ureticiler() {
           <Head tag={t('Paketler', 'Plans')} title={t('Kapsama göre iki seçenek.', 'Two options by scope.')} lede={t('Fiyat, şirket büyüklüğüne göre değil işin karmaşıklığına göre belirlenir. Kesin rakam denemeden sonra yazılı teklifte yer alır ve 12 ay sabit kalır.', 'Priced by job complexity, not company size. The exact figure is written into the proposal after the trial and fixed for 12 months.')} />
           <div className="v3-ladder">
             <div className="v3-card">
-              <span className="v3-chip">{t('Bağlantılı', 'Connected')}</span>
-              <div className="v3-price">{formatPrice(cn.price, region)}<small>{t(' / ay', ' / month')}</small></div>
-              <p>{t(`Kurulum ${formatPrice(cn.setupFee, region)} · 2-3 iş akışı, CRM ve bulut programları · en az 6 ay`, `Setup ${formatPrice(cn.setupFee, region)} · 2-3 workflows, CRM and cloud apps · 6-month minimum`)}</p>
+              <span className="v3-chip">{t('Özel', 'Custom')}</span>
+              <div className="v3-price">{t('İşinize göre fiyatlanır', 'Priced to your job')}</div>
+              <p>{t('Yalnız teklif hazırlama, sipariş alma veya size özel başka bir iş · süre ve koşullar yazılı teklifte · kullanım ücretleri size aittir', 'Quote preparation on its own, order taking or another job built around you · term and conditions in the written quote · you pay usage fees')}</p>
             </div>
             <div className="v3-card is-featured">
               <span className="v3-chip">{t('Kapsamlı', 'Complex')}</span>
               <div className="v3-price">{formatFrom(cx.price, region, isEN)}<small>{t(' / ay', ' / month')}</small></div>
-              <p>{t(`Kurulum ${formatFrom(cx.setupFee, region, false)} başlar · ERP, belge okuma, çok dil · ayda 100 karmaşık talep dahil · süre taahhüdü yok`, `Setup from ${formatPrice(cx.setupFee, region)} · ERP, document reading, multilingual · 100 complex requests a month · no minimum term`)}</p>
+              <p>{t(`Kurulum ${formatFrom(cx.setupFee, region, false)} başlar · teklif hazırlama dahil · ERP, belge okuma, çok dil · ayda 100 karmaşık talep · süre taahhüdü yok · kullanım ücretleri size aittir`, `Setup from ${formatPrice(cx.setupFee, region)} · quote preparation included · ERP, document reading, multilingual · 100 complex requests a month · no minimum term · you pay usage fees`)}</p>
             </div>
           </div>
           <p style={{ marginTop: 16 }}><a href="/fiyatlandirma" style={{ fontWeight: 600 }}>{t('Tüm fiyatlar →', 'All pricing →')}</a></p>

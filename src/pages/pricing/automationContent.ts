@@ -46,34 +46,6 @@ export const AUTOMATION_TIERS: AutomationTierContent[] = [
     },
   },
   {
-    key: 'automation-connected',
-    tools: { tr: 'CRM, muhasebe ve bulut programları', en: 'CRM, accounting and cloud apps' },
-    fits: {
-      tr: 'Birkaç işin birbirine bağlandığı akışlar: talep → CRM → teklif → hatırlatma gibi.',
-      en: 'Several tasks connected into one flow: enquiry → CRM → quote → reminder and similar.',
-    },
-    included: {
-      tr: [
-        '2-3 iş akışı, size göre kurulur',
-        'Standart CRM ve bulut program bağlantıları',
-        'Ayda 1.500 işleme kadar',
-        'Onay adımları ve basit raporlama',
-        'Öncelikli destek',
-      ],
-      en: [
-        '2-3 workflows, built around you',
-        'Standard CRM and cloud app connections',
-        'Up to 1,500 tasks a month',
-        'Approval steps and simple reporting',
-        'Priority support',
-      ],
-    },
-    terms: {
-      tr: '14 gün ücretsiz deneme: kendi verinizle tek akış kurulur, beğenirseniz devam. En az 6 ay.',
-      en: '14-day free trial: one workflow built on your own data; continue only if you like it. Minimum 6 months.',
-    },
-  },
-  {
     key: 'automation-complex',
     tools: { tr: 'ERP, belge okuma (PDF, teknik doküman), çok dil', en: 'ERP, document reading (PDF, technical files), multiple languages' },
     fits: {
@@ -103,23 +75,23 @@ export const AUTOMATION_TIERS: AutomationTierContent[] = [
   },
   {
     key: 'automation-custom',
-    tools: { tr: 'Birden fazla sistem ve departman', en: 'Several systems and departments' },
+    tools: { tr: 'Teklif hazırlama, CRM, muhasebe, birden fazla sistem', en: 'Quote preparation, CRM, accounting, several systems' },
     fits: {
-      tr: 'Birden fazla süreç ve departman, denetim gereksinimi veya hizmet seviyesi sözleşmesi.',
-      en: 'Several processes and departments, audit requirements or a service level agreement.',
+      tr: 'Listede olmayan, birkaç işi birbirine bağlayan veya size göre kurulması gereken her iş.',
+      en: 'Anything not on the list, anything that connects several tasks, or that has to be built around you.',
     },
     included: {
-      tr: ['Kapsamlı paketteki her şey', 'Birden fazla süreç ve departman', 'Yetki, kayıt ve denetim gereksinimleri', 'Hizmet seviyesi sözleşmesi (SLA)'],
-      en: ['Everything in Complex', 'Several processes and departments', 'Permission, logging and audit requirements', 'Service level agreement (SLA)'],
+      tr: ['Teklif hazırlama, sipariş alma, evrak işleme gibi işler', 'CRM, muhasebe veya bulut program bağlantıları', 'Birden fazla süreç ve departman', 'İsterseniz hizmet seviyesi sözleşmesi (SLA)'],
+      en: ['Work such as quote preparation, order taking and paperwork', 'CRM, accounting or cloud app connections', 'Several processes and departments', 'A service level agreement (SLA) if you want one'],
     },
     terms: {
-      tr: 'Keşif görüşmesinden sonra yazılı teklif. Yıllık sözleşme.',
-      en: 'Written proposal after a discovery call. Annual contract.',
+      tr: 'İşinize göre fiyatlanır. Süre ve koşullar yazılı teklifte.',
+      en: 'Priced to your job. Term and conditions are set out in the written quote.',
     },
   },
 ];
 
-/** Hazır otomasyon kataloğu (konsey 6. tur): tek kaynak, sabit mesaj sayısı; fazlası = Bağlantılı. */
+/** Hazır otomasyon kataloğu (konsey 6. tur): tek kaynak, sabit mesaj sayısı; fazlası = Özel. */
 export const READY_CATALOG = {
   tr: [
     { title: 'Talep yakalama', desc: 'Formdan veya tek bir kanaldan gelen yeni talep tabloya / CRM’e işlenir, ekibinize anında WhatsApp bildirimi gider.' },
@@ -175,14 +147,14 @@ export const STEPS = {
 export const TRIAL = {
   tr: [
     'Hazır otomasyon: önce canlı demo görürsünüz. Kurulumdan sonraki 14 gün içinde memnun kalmazsanız kurulum ücreti iade edilir ve abonelik başlamadan sona erer.',
-    'Bağlantılı: kendi verinizle tek bir akış 14 gün ücretsiz kurulur. Beğenirseniz kurulum ücretiyle devam edilir.',
+    'Özel: deneme, süre ve koşullar yazılı teklifte belirtilir.',
     'Kapsamlı: önce kısa bir keşif görüşmesi ve başarı ölçütü; 14 günlük ücretsiz deneme tek belge türü veya tek süreçle yapılır.',
     'Ücretli plana otomatik geçiş yok. Devam etmezseniz deneme için bizdeki kopyalar silinir; kendi hesaplarınızdaki veriler sizde kalır.',
     'Asgari süre sistem canlıya alındığı gün başlar; deneme süresi sayılmaz.',
   ],
   en: [
     'Ready-made: you see a live demo first. If you are not happy within 14 days of setup, the setup fee is refunded and the subscription ends before it starts.',
-    'Connected: one workflow is built on your own data, free for 14 days. If you like it, you continue with the setup fee.',
+    'Custom: any trial, the term and the conditions are set out in the written quote.',
     'Complex: a short discovery call and agreed success criteria first; the free 14-day trial covers one document type or one process.',
     'No automatic switch to a paid plan. If you stop, the trial copies we hold are deleted; data in your own accounts stays with you.',
     'The minimum term starts on go-live; the trial period does not count.',
@@ -208,17 +180,17 @@ export const SECURITY = {
 
 export const FAQS = {
   tr: [
-    { question: 'Hangi paket bana uygun?', answer: 'Şirketinizin büyüklüğüne değil, kullandığınız araçlara bakın. Excel, WhatsApp ve takvimle çalışıyorsanız Hazır otomasyon; CRM veya muhasebe programı bağlanacaksa Bağlantılı; ERP, belge okuma veya çok dilli iş varsa Kapsamlı.' },
+    { question: 'Hangi paket bana uygun?', answer: 'Şirketinizin büyüklüğüne değil, kullandığınız araçlara bakın. Excel, WhatsApp ve takvimle tek bir iş için Hazır otomasyon; ERP, belge okuma veya çok dilli iş varsa Kapsamlı; bunların dışındaki her şey Özel.' },
     { question: 'Küçük bir işletmeyiz, bize uygun mu?', answer: 'Evet. Hazır otomasyonlar küçük işletmeler için tasarlandı: listeden birini seçersiniz, sabit fiyatla kurulur. İhtiyaç büyüdükçe üst pakete geçebilirsiniz.' },
-    { question: 'Listede olmayan bir iş istersem?', answer: 'Hazır listenin dışındaki veya birden fazla işi birbirine bağlayan her şey Bağlantılı pakete girer. İşinizi anlatın, hangi pakete girdiğini dürüstçe söyleyelim.' },
+    { question: 'Listede olmayan bir iş istersem?', answer: 'Hazır listenin dışındaki veya birden fazla işi birbirine bağlayan her şey Özel pakete girer ve işinize göre fiyatlanır. İşinizi anlatın, dürüstçe söyleyelim.' },
     { question: '"İşlem" neyi kapsar?', answer: 'Sistemin baştan sona yürüttüğü bir iş: bir hatırlatma, bir talep, bir sipariş veya bir belge. Aynı iş için yapılan yazışmalar ayrıca sayılmaz.' },
     { question: 'Kullandığımız programı değiştirmemiz gerekir mi?', answer: 'Genellikle hayır. Önce kullandığınız araçların bağlantı imkânına bakarız; nasıl bağlanacağı ya da gereken alternatif yöntem yazılı kapsamda belirtilir.' },
     { question: 'Değişiklik istersem ne olur?', answer: 'Kapsam içindeki küçük düzeltmeler aylık ücrete dahildir. Yeni akış veya kapsam dışı değişiklikler önceden yazılı fiyatla yapılır.' },
   ],
   en: [
-    { question: 'Which plan is right for me?', answer: 'Look at the tools you use, not the size of your company. Excel, WhatsApp and a calendar: Ready-made. A CRM or accounting software to connect: Connected. ERP, document reading or multilingual work: Complex.' },
+    { question: 'Which plan is right for me?', answer: 'Look at the tools you use, not the size of your company. One task with Excel, WhatsApp and a calendar: Ready-made. ERP, document reading or multilingual work: Complex. Anything else: Custom.' },
     { question: 'We are a small business. Is this for us?', answer: 'Yes. Ready-made automations are designed for small businesses: pick one from the list and it is set up at a fixed price. You can move up as your needs grow.' },
-    { question: 'What if I need something that is not on the list?', answer: 'Anything outside the ready-made list, or anything that connects several tasks, falls under Connected. Describe it and we will tell you honestly which plan it fits.' },
+    { question: 'What if I need something that is not on the list?', answer: 'Anything outside the ready-made list, or anything that connects several tasks, falls under Custom and is priced to your job. Describe it and we will tell you honestly.' },
     { question: 'What counts as a "task"?', answer: 'One piece of work the system handles end to end: a reminder, an enquiry, an order or a document. Follow-up messages on the same item are not counted again.' },
     { question: 'Do we have to change our software?', answer: 'Usually not. We first check how your current tools can connect; the method, or any workaround needed, is written into the scope.' },
     { question: 'What if I want changes later?', answer: 'Small fixes within scope are included in the monthly fee. New workflows or out-of-scope changes are done at a price agreed in writing first.' },

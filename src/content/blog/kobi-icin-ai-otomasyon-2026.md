@@ -7,7 +7,7 @@ tags: ["kobi", "ai-otomasyon", "yapay-zeka", "workflow", "dijital-donusum"]
 cover: ""
 faqs:
   - question: "KOBİ'ler için AI otomasyona başlamak için ne kadar bütçe gerekiyor?"
-    answer: "WhatsApp asistanında kurulum ücreti yoktur; aylık 649 TRY/£9,90 sistem bedeli ve kullandığınız kadar kontör işler. Sesli asistanda tek seferlik kurulum ücreti (12.999 TRY/£200) ve aylık dakika paketleri vardır. Kurulan otomasyon sistemi ise 14.900 TRY/£349 kurulum ve 1.490 TRY/£49 aylık bedelden başlar. Self-hosted kurulum için sunucu maliyeti aylık €15-30'dur. Başlangıçta en yüksek ROI sağlayan tek bir süreci seçip oradan başlamak en mantıklı yaklaşımdır."
+    answer: "WhatsApp asistanında tek seferlik kurulum ücreti (12.999 TRY/£200), aylık 649 TRY/£9,90 sistem bedeli ve kullandığınız kadar kontör işler. Sesli asistanda tek seferlik kurulum ücreti (12.999 TRY/£200) ve aylık dakika paketleri vardır. Kurulan otomasyon sistemi ise 12.999 TRY/£200 kurulum ve 1.490 TRY/£25 aylık bedelden başlar. Self-hosted kurulum için sunucu maliyeti aylık €15-30'dur. Başlangıçta en yüksek ROI sağlayan tek bir süreci seçip oradan başlamak en mantıklı yaklaşımdır."
   - question: "Teknik bilgim olmadan AI otomasyon kurmak mümkün mü?"
     answer: "MGL gibi bir ajansla çalışıyorsanız teknik bilgiye gerek yok; tüm kurulum ve bakım ajans tarafından yapılır. Kendiniz kurmak isterseniz n8n'in görsel arayüzü temel seviye ile başlamak için yeterlidir."
   - question: "Hangi süreçleri otomatikleştirmek en çok değer sağlar?"
@@ -138,7 +138,7 @@ Haftalık satış raporu otomatik hazırlanıp Slack/Telegram'a gönderilebilir.
 - Kaçan aramaların AI ile karşılanması: +20 ek randevu/ay = +10.000 TRY
 
 **Maliyet:**
-- WhatsApp asistanı: kurulum ücretsiz, aylık 649 TRY sistem bedeli + kullanım
+- WhatsApp asistanı: kurulum 12.999 TRY (tek seferlik), aylık 649 TRY sistem bedeli + kullanım
 - Sesli asistan: tek seferlik kurulum + aylık dakika paketi
 
 **Net fayda:**

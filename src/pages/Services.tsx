@@ -54,8 +54,8 @@ const services: Service[] = [
     nameTR: 'WhatsApp AI Asistanı', nameEN: 'WhatsApp AI Assistant', packageKey: 'whatsapp', detailsPath: '/whatsapp-ai-asistan',
     descriptionTR: 'Gelen mesajları işletme bilgilerinizle yanıtlar, uygun talepleri toplar ve ekibinize iletir.',
     descriptionEN: 'Answers incoming messages using your business information, captures suitable enquiries and hands them to your team.',
-    featuresTR: ['Kurulum ücreti yok', 'Türkçe ve İngilizce standart', 'Takvim/CRM bağlantısı kapsam dahilinde', 'Yalnızca AI yanıtları kullanımdan düşer'],
-    featuresEN: ['No setup fee', 'Turkish and English standard', 'Calendar/CRM connection when scoped', 'Only AI replies count as usage'],
+    featuresTR: ['Tek seferlik kurulum', 'Türkçe ve İngilizce standart', 'Takvim/CRM bağlantısı kapsam dahilinde', 'Yalnızca AI yanıtları kullanımdan düşer'],
+    featuresEN: ['One-off setup', 'Turkish and English standard', 'Calendar/CRM connection when scoped', 'Only AI replies count as usage'],
   },
   {
     id: 'voice-ai', category: 'assistants', icon: PhoneCall,

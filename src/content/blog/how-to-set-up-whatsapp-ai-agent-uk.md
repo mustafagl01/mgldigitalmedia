@@ -187,7 +187,7 @@ Results vary by business, traffic, knowledge-base quality and handoff design. Es
 
 Setting this up yourself takes 1-3 days if you're comfortable with servers and APIs. For most business owners, it's worth getting a specialist to handle the setup — so you can focus on your business.
 
-MGL Digital Media sets up WhatsApp AI agents for UK businesses with no setup fee: a £9.90/month system fee (hosting, maintenance and updates included) plus 0.7p per AI reply, lower with a bundle.
+MGL Digital Media sets up WhatsApp AI agents for UK businesses with a one-off £200 setup fee and a £9.90/month system fee (hosting, maintenance and updates included) plus 0.7p per AI reply, lower with a bundle.
 
 The connection method, workflow engine, model provider and hosting region should be selected and documented for each project's security, privacy and operational requirements.
 

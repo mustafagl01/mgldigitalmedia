@@ -15,9 +15,12 @@
  * eşleşme yeniden kullanılıyor; bu "icat" değil, mevcut kararın tekrarı.
  *
  * Model üç kalemden oluşur ve müşteri bu üçünü ezberleyebilmeli:
- *   1) Kurulum  — £0 (hazır ürün) / £200 (tek şey) / £400 (işletmenin bütünü) / £500 (entegrasyonlu)
- *   2) Aylık    — £9,90 (WhatsApp asistanı) / £29 (kurulmuş sistem bakımı) / £99-169 (reklam)
- *   3) Kullanım — kontör: sesli dakika, WhatsApp AI yanıtı
+ *   1) Kurulum  — £200 (tek iş) / £300 (müşteri bulma, mail) / £500 (entegrasyonlu site)
+ *   2) Aylık    — £9,90 (asistanlar) / £25 (tek otomasyon) / £100-150 (reklam)
+ *   3) Kullanım — müşteriye aittir; sesli dakika ve WhatsApp AI yanıtı kontörle
+ *
+ * 2026-12-30, kullanıcı talimatı: tek kalem işlerde kurulum £200 (WhatsApp asistanı dahil),
+ * teklif hazırlamanın liste fiyatı yok, uçtan uca paket £1,500 + £150.
  *
  * 2026-12-27, kullanıcı talimatı: SESLİ ASİSTANDA AYLIK BEDEL YOK. Kurulum £200, sipariş yazıcısı
  * isteğe bağlı £200, üç farklı dakika paketi (200 / 500 / 1.000). www.mglsystems.uk ile
@@ -42,13 +45,12 @@ export type CurrencyConfig = {
 export type PackageCategoryKey = 'agents' | 'systems' | 'web' | 'ads';
 
 export type PackageTierKey =
-  // Hazır ürünler — kurulum yok, kontörle çalışır
+  // Asistanlar — kullanım kontörle
   | 'voice'
   | 'whatsapp'
   // Kurulan sistemler — kurulum + bakım
   // Otomasyon kademeleri (konsey 2026-10-19): automation = Hazır (katalog)
   | 'automation'
-  | 'automation-connected'
   | 'automation-complex'
   | 'automation-custom'
   | 'leadmail'
@@ -152,8 +154,10 @@ export type RegionalPricing = {
   /** Termal yazıcı — takeaway'de opsiyonel donanım. */
   thermalPrinterPrice: number;
   packages: Record<PackageTierKey, PackageTier>;
-  /** Müşteri bulma ve tanıtım maili (fiyat seçici). */
-  outreach: OutreachPricing;
+  /** Müşteri bulma ve tanıtım maili: her biri bu fiyat (fiyat seçici). */
+  outreach: SetupMonthly;
+  /** Yalnız fiyat seçicide satılan sabit fiyatlı işler. */
+  extras: { instagram: SetupMonthly; reviews: SetupMonthly };
   /** Uçtan uca paketle birlikte alınan reklam yönetiminin aylık fiyatı (fiyat seçici). */
   packageAds: PackageAdsPricing;
   creditPacks: CreditPack[];
@@ -162,11 +166,8 @@ export type RegionalPricing = {
 /** `single`: yalnız Meta veya yalnız Google; `both`: ikisi birlikte. */
 export type PackageAdsPricing = { single: number; both: number };
 
-/** Kurulum (bir kere) + aylık. `single`: müşteri bulma veya tanıtım maili; `both`: ikisi birlikte. */
-export type OutreachPricing = {
-  single: { setupFee: number; price: number };
-  both: { setupFee: number; price: number };
-};
+/** Kurulum (bir kere) + aylık. */
+export type SetupMonthly = { setupFee: number; price: number };
 
 const TR_PACKAGES: Record<PackageTierKey, PackageTier> = {
   voice: {
@@ -184,7 +185,7 @@ const TR_PACKAGES: Record<PackageTierKey, PackageTier> = {
     category: 'agents',
     name: 'AI WhatsApp Asistanı',
     price: 649,
-    setupFee: 0,
+    setupFee: 12999, // 2026-12-30: kurulum £200 / 12.999 ₺
     priceUnit: 'month',
     usageUnit: 'message',
     usageRate: 0.45,
@@ -192,28 +193,18 @@ const TR_PACKAGES: Record<PackageTierKey, PackageTier> = {
     deliveryDays: 5,
   },
   // Konsey kararı 2026-10-19 (kademeler, 4-6. tur, oybirliği): ayrım işin karmaşıklığına göre, şirket
-  // büyüklüğüne göre değil. Hazır (katalog) / Bağlantılı / Kapsamlı / Özel. Ayrıntı:
+  // büyüklüğüne göre değil. Hazır (katalog) / Kapsamlı / Özel. Ayrıntı:
   // b2b-otomasyon-satis/project_logs/konsey_2026-10-19_paketler_sayfasi/KARAR.md
+  // 2026-12-30: "Bağlantılı" kademesi kaldırıldı (teklif hazırlama artık Özel: işe göre fiyat).
   automation: {
     key: 'automation',
     category: 'systems',
     name: 'Hazır Otomasyon',
     price: 1490,
-    setupFee: 14900,
+    setupFee: 12999,
     priceUnit: 'month',
     adManagementPercent: 0,
     deliveryDays: 5,
-  },
-  'automation-connected': {
-    key: 'automation-connected',
-    category: 'systems',
-    name: 'Bağlantılı Otomasyon',
-    price: 4900,
-    setupFee: 35000,
-    priceUnit: 'month',
-    featured: true,
-    adManagementPercent: 0,
-    deliveryDays: 10,
   },
   'automation-complex': {
     key: 'automation-complex',
@@ -348,10 +339,9 @@ const GB_PACKAGES: Record<PackageTierKey, PackageTier> = {
     name: 'Voice Assistant',
     setupFee: 200,
   },
-  whatsapp: { ...TR_PACKAGES.whatsapp, name: 'WhatsApp Assistant', price: 9.9, usageRate: 0.007 },
-  automation: { ...TR_PACKAGES.automation, name: 'Ready-made Automation', price: 49, setupFee: 349 },
-  'automation-connected': { ...TR_PACKAGES['automation-connected'], name: 'Connected Automation', price: 149, setupFee: 950 },
-  'automation-complex': { ...TR_PACKAGES['automation-complex'], name: 'Complex Automation', price: 399, setupFee: 2950 },
+  whatsapp: { ...TR_PACKAGES.whatsapp, name: 'WhatsApp Assistant', price: 9.9, setupFee: 200, usageRate: 0.007 },
+  automation: { ...TR_PACKAGES.automation, name: 'Ready-made Automation', price: 25, setupFee: 200 },
+  'automation-complex': { ...TR_PACKAGES['automation-complex'], name: 'Complex Automation', price: 150, setupFee: 1500 },
   'automation-custom': { ...TR_PACKAGES['automation-custom'], name: 'Custom' },
   leadmail: { ...TR_PACKAGES.leadmail, name: 'Lead + Email System', price: 9.9 },
   'web-landing': { ...TR_PACKAGES['web-landing'], name: 'One-Page Website', price: 100, setupFee: 200 },
@@ -390,7 +380,9 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     monthlyEmployerCost: 40000,
     thermalPrinterPrice: 12999,
     packages: TR_PACKAGES,
-    outreach: { single: { setupFee: 25000, price: 3500 }, both: { setupFee: 45000, price: 5900 } },
+    outreach: { setupFee: 19500, price: 3500 },
+    // ÖNERİ, onay bekliyor (2026-12-30): Instagram ve Google yorum fiyatları
+    extras: { instagram: { setupFee: 12999, price: 649 }, reviews: { setupFee: 12999, price: 1490 } },
     packageAds: { single: 5000, both: 8500 },
     creditPacks: [
       { key: 'voice-200', product: 'voice', units: 200, price: 3200, unitRate: 16, name: 'İlk paket' },
@@ -408,7 +400,9 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     monthlyEmployerCost: 2200,
     thermalPrinterPrice: 200,
     packages: GB_PACKAGES,
-    outreach: { single: { setupFee: 800, price: 120 }, both: { setupFee: 1450, price: 219 } },
+    outreach: { setupFee: 300, price: 55 },
+    // ÖNERİ, onay bekliyor (2026-12-30): Instagram ve Google yorum fiyatları
+    extras: { instagram: { setupFee: 200, price: 9.9 }, reviews: { setupFee: 200, price: 25 } },
     // ÖNERİ, onay bekliyor (2026-12-30): paketle birlikte reklam yönetiminin £ fiyatları
     packageAds: { single: 75, both: 115 },
     creditPacks: [
@@ -427,7 +421,7 @@ export function resolveRegionByCountry(countryCode?: string | null): PricingRegi
 }
 
 export const AGENT_TIER_KEYS: PackageTierKey[] = ['voice', 'whatsapp'];
-export const SYSTEM_TIER_KEYS: PackageTierKey[] = ['automation', 'automation-connected', 'automation-complex', 'automation-custom'];
+export const SYSTEM_TIER_KEYS: PackageTierKey[] = ['automation', 'automation-complex', 'automation-custom'];
 // website-care kasıtlı olarak burada YOK — satılan bir "tier" değil, web
 // sekmesinde ayrı bir bilgi kartı olarak gösteriliyor (12 ay sonrası).
 export const WEB_TIER_KEYS: PackageTierKey[] = ['web-landing', 'web-site', 'web-integrated'];

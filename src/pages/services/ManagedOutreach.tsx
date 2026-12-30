@@ -31,7 +31,7 @@ const COPY = {
     safetyTitle: 'Ana e-posta şifrenizi istemeyiz',
     safety: 'Kampanya için size ait ayrı bir mailbox kullanılır. Uygulama şifresi şifrelenerek saklanır; SPF, DKIM ve DMARC kontrolleri tamamlanmadan canlı gönderim açılmaz. Ret veya abonelikten çıkma talebi alan adresler yeniden gönderimden çıkarılır.',
     priceTitle: 'Yönetilen hizmet paketleri',
-    priceIntro: 'İlk sürüm self-service yazılım lisansı değil, MGL tarafından işletilen bir hizmettir. Kurulum ücreti yoktur.',
+    priceIntro: 'İlk sürüm self-service yazılım lisansı değil, MGL tarafından işletilen bir hizmettir. Kurulum ve aylık ücretler fiyatlandırma sayfasında yazar.',
     extra: 'Domain, kampanya mailbox’ı ve ücretli veri/API giderleri kullanıma göre ayrıca yansıtılır. Satış, cevap veya inbox yerleşimi garanti edilmez; sonuç hedef kitleye, teklife, domain sağlığına ve pazar koşullarına bağlıdır.',
     faqTitle: 'Sık sorulan sorular',
     faqs: [
@@ -65,7 +65,7 @@ const COPY = {
     managedTitle: 'What does MGL manage?', managed: ['Search queries and sources', 'Website review and quality rules', 'Email samples and follow-up sequence', 'Daily limits and schedules', 'SPF, DKIM, DMARC and mailbox checks', 'Launch, restart and error handling'],
     safetyTitle: 'We do not ask for your primary mailbox password',
     safety: 'A separate campaign mailbox owned by you is used. Its app password is encrypted, and sending stays locked until SPF, DKIM and DMARC checks pass. Opt-outs and negative replies are suppressed immediately.',
-    priceTitle: 'Managed service plans', priceIntro: 'The first release is an MGL-operated service, not a self-service software licence. There is no setup fee.',
+    priceTitle: 'Managed service plans', priceIntro: 'The first release is an MGL-operated service, not a self-service software licence. Setup and monthly fees are listed on the pricing page.',
     extra: 'Domain, campaign mailbox and paid data/API costs are billed separately when used. Sales, replies and inbox placement cannot be guaranteed; outcomes depend on targeting, offer, domain health and market conditions.',
     faqTitle: 'Frequently asked questions',
     faqs: [

@@ -20,13 +20,13 @@ export default function Gizlilik() {
     ]],
     [t('Deneme ve iade', 'Trial and refund'), [
       t('Hazır otomasyon: önce canlı demo; kurulumdan sonraki 14 gün içinde memnun kalmazsanız kurulum ücreti iade edilir ve abonelik başlamadan sona erer.', 'Ready-made: live demo first; if you are not happy within 14 days of setup, the setup fee is refunded and the subscription ends before it starts.'),
-      t('Bağlantılı: Kendi verinizle tek bir akışı 14 gün ücretsiz deneyin; beğenirseniz kurulum ücretini ödeyerek devam edin.', 'Connected: one workflow on your own data, free for 14 days; continue with the setup fee if you like it.'),
+      t('Özel işler: deneme, süre ve koşullar yazılı teklifte belirtilir.', 'Custom work: any trial, the term and the conditions are set out in the written quote.'),
       t('Kapsamlı: Önce başarı ölçütü yazılır; ardından tek bir belge türü veya süreçle 14 gün ücretsiz deneme yapılır.', 'Complex: the free 14-day trial covers one document type or one process; success criteria are written first.'),
       t('Ücretli plana otomatik geçiş yok. Devam etmezseniz deneme için bizdeki kopyalar silinir; kendi hesaplarınızdaki veriler sizde kalır.', 'No automatic switch to a paid plan. If you stop, the trial copies we hold are deleted; data in your own accounts stays with you.'),
     ]],
     [t('Sahiplik ve iptal', 'Ownership and cancellation'), [
       t('Web siteleri tek seferlik satın alınır ve sizin olur; ilk yıl barındırma dahildir.', 'Websites are a one-off purchase and belong to you; the first year of hosting is included.'),
-      t('Asgari süreler: Hazır otomasyon 3 ay, Bağlantılı 6 ay; süre canlıya alındığı gün başlar. Kapsamlı pakette süre taahhüdü yoktur.', 'Minimum terms: Ready-made 3 months, Connected 6; the term starts on go-live. The Complex package has no minimum term.'),
+      t('Asgari süreler: Hazır otomasyon 3 ay; süre canlıya alındığı gün başlar. Kapsamlı pakette süre taahhüdü yoktur. Özel işlerde süre ve koşullar yazılı teklifte.', 'Minimum terms: Ready-made 3 months; the term starts on go-live. The Complex package has no minimum term. For custom work the term and conditions are in the written quote.'),
       t('Reklam yönetimi ve WhatsApp asistanının aylık ücreti istediğiniz zaman durdurulabilir; WhatsApp yanıt paketleri yanmaz; reklam bütçesi doğrudan platforma ödenir.', 'Ads management and WhatsApp assistant monthly fees can be stopped any time; WhatsApp reply bundles never expire; ad spend is paid directly to the platform.'),
       t('Sesli asistanın dakika paketi aylıktır ve her ay banka havalesiyle yenilenir; otomatik çekim yapılmaz. Sonraki ay başlamadan iptal edebilirsiniz; kullanılmayan dakikalar sonraki aya devretmez.', 'The voice assistant minute pack is monthly and renewed each month by bank transfer; nothing is taken automatically. You can cancel before the next month starts; unused minutes do not carry over.'),
     ]],

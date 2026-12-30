@@ -234,7 +234,7 @@ function AssistantCard({ t, pricing, region, isEN, wa }: { t: LocalTierContent }
         <div style={{ fontSize: '0.86rem', color: 'var(--muted)', marginTop: '0.2rem' }}>
           {product === 'voice'
             ? (isEN ? `Order printer ${formatPrice(pricing.thermalPrinterPrice, region)}, only if you want one · then a monthly minute pack` : `Sipariş yazıcısı isterseniz ${formatPrice(pricing.thermalPrinterPrice, region)} · sonra aylık dakika paketi`)
-            : (isEN ? 'No setup fee' : 'Kurulum ücreti yok')}
+            : (isEN ? `One-off setup ${formatPrice(tier.setupFee, region)}` : `Tek seferlik kurulum ${formatPrice(tier.setupFee, region)}`)}
           {tier.usageRate != null && ` · ${isEN ? 'without a bundle' : 'paketsiz'} ${formatUnitRate(tier.usageRate, region)} / ${unit}`}
         </div>
       </div>

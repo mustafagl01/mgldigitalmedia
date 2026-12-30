@@ -90,7 +90,7 @@ export default function CatalogPage({ slug }: { slug: string }) {
         <div className="v3-wrap" style={{ maxWidth: 860 }}>
           <Head tag={t('Sık sorulanlar', 'FAQ')} title={t('Sorular', 'Questions')} />
           <Sss items={c.faq[lang].concat([
-            { q: t('Listede olmayan bir şey istersem?', 'What if I need something extra?'), a: t('Birden fazla kaynak, CRM veya muhasebe programı bağlantısı Bağlantılı pakete girer. İşinizi anlatın, hangi pakete girdiğini söyleyelim.', 'Several sources, a CRM or accounting software connection fall under the Connected plan. Tell us the task and we will tell you which plan fits.') },
+            { q: t('Listede olmayan bir şey istersem?', 'What if I need something extra?'), a: t('Birden fazla kaynak, CRM veya muhasebe programı bağlantısı Özel pakete girer ve işinize göre fiyatlanır. İşinizi anlatın, bakalım.', 'Several sources, a CRM or accounting software connection fall under the Custom plan and are priced to your job. Tell us the task and we will take a look.') },
           ])} />
           <p style={{ marginTop: 24 }}>{t('Diğer hazır otomasyonlar: ', 'Other ready-made automations: ')}
             {CATALOG.filter((x) => x.slug !== c.slug).map((x, i, a) => (

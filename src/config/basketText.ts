@@ -6,7 +6,6 @@ import { formatPrice, ablativeTR } from '../utils/formatPrice';
 
 export function lineName(line: Line, sel: Selection, isEN: boolean): string {
   const lang = isEN ? 'en' : 'tr';
-  if (line.id === 'indirim-mail') return isEN ? 'Discount: lead finding + outreach email' : 'İndirim: müşteri bulma + tanıtım maili';
   if (line.id === 'indirim-reklam') return isEN ? 'Discount: Meta + Google together' : 'İndirim: Meta + Google birlikte';
   if (line.id === 'yazici') return isEN ? 'Order printer' : 'Sipariş yazıcısı';
   const name = ITEMS[line.id].name[lang];
@@ -24,7 +23,7 @@ export function quoteMessage(sel: Selection, region: PricingRegionCode, isEN: bo
   };
 
   const rows = basket.lines.map((l) => {
-    if (l.kind === 'quoted') return `- ${lineName(l, sel, isEN)}: ${t('görüşerek', 'to be discussed')}`;
+    if (l.kind === 'quoted') return `- ${lineName(l, sel, isEN)}: ${t('görüşmede belirlenir', 'priced after we talk')}`;
     const parts = [
       l.setup ? `${t('kurulum', 'setup')} ${money(l.setup, l.from)}` : '',
       l.monthly ? `${t('aylık', 'monthly')} ${money(l.monthly, l.from)}${l.normalMonthly !== undefined ? ` (${t('pakete özel', 'with the package')})` : ''}` : '',
@@ -43,5 +42,7 @@ export function quoteMessage(sel: Selection, region: PricingRegionCode, isEN: bo
     `${t('Aylık toplam', 'Monthly total')}: ${money(basket.monthly, basket.from)}`,
     `${t('Kurulum (bir kere)', 'Setup (one-off)')}: ${money(basket.setup, basket.from)}`,
     ...(basket.yearly ? [`${t('Yıllık (2. yıldan itibaren)', 'Yearly (from year 2)')}: ${money(basket.yearly)}`] : []),
+    ...(basket.quoted ? [t('Görüşmede belirlenecek işler toplama dahil değil.', 'Items priced after we talk are not in the totals.')] : []),
+    t('Kullanım ücretleri bu toplama dahil değil.', 'Usage fees are not in these totals.'),
   ].join('\n');
 }

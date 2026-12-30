@@ -184,8 +184,8 @@ export const SOLUTIONS: Record<SectorKey, SectorContent> = {
       {
         q: { tr: 'Aylık ücret nedir?', en: 'What is the monthly fee?' },
         a: {
-          tr: 'Klinikler için sesli ve WhatsApp asistanı birlikte kurulur. WhatsApp asistanında kurulum ücretsizdir, aylık sistem bedeli 649 TL ve AI yanıtı 0,45 TL olur. Sesli asistanda tek seferlik kurulum ücreti vardır, konuşma dakikaları aylık paketlerle alınır.',
-          en: 'For clinics we set up the voice and WhatsApp assistants together. The WhatsApp assistant has no setup fee; it is £9.90 a month plus 0.7p per AI reply. The voice assistant is a one-off setup fee plus monthly minute packs.',
+          tr: 'Klinikler için sesli ve WhatsApp asistanı birlikte kurulur. WhatsApp asistanında tek seferlik kurulum 12.999 TL, aylık sistem bedeli 649 TL ve AI yanıtı 0,45 TL olur. Sesli asistanda tek seferlik kurulum ücreti vardır, konuşma dakikaları aylık paketlerle alınır.',
+          en: 'For clinics we set up the voice and WhatsApp assistants together. The WhatsApp assistant is a one-off £200 setup, then £9.90 a month plus 0.7p per AI reply. The voice assistant is a one-off setup fee plus monthly minute packs.',
         },
       },
       {
@@ -417,8 +417,8 @@ export const SOLUTIONS: Record<SectorKey, SectorContent> = {
       {
         q: { tr: 'Aylık ücret nedir?', en: 'What is the monthly fee?' },
         a: {
-          tr: 'Emlak ofisleri için sesli ve WhatsApp asistanı birlikte kurulur. WhatsApp asistanında kurulum ücretsizdir, aylık sistem bedeli 649 TL ve AI yanıtı 0,45 TL olur. Sesli asistanda tek seferlik kurulum ücreti vardır, konuşma dakikaları aylık paketlerle alınır. Portal lisansı ve reklam bütçesi size aittir.',
-          en: 'For estate agencies we set up the voice and WhatsApp assistants together. The WhatsApp assistant has no setup fee; it is £9.90 a month plus 0.7p per AI reply. The voice assistant is a one-off setup fee plus monthly minute packs. Portal licences and ad spend are separate.',
+          tr: 'Emlak ofisleri için sesli ve WhatsApp asistanı birlikte kurulur. WhatsApp asistanında tek seferlik kurulum 12.999 TL, aylık sistem bedeli 649 TL ve AI yanıtı 0,45 TL olur. Sesli asistanda tek seferlik kurulum ücreti vardır, konuşma dakikaları aylık paketlerle alınır. Portal lisansı ve reklam bütçesi size aittir.',
+          en: 'For estate agencies we set up the voice and WhatsApp assistants together. The WhatsApp assistant is a one-off £200 setup, then £9.90 a month plus 0.7p per AI reply. The voice assistant is a one-off setup fee plus monthly minute packs. Portal licences and ad spend are separate.',
         },
       },
       {
@@ -673,8 +673,8 @@ export const SOLUTIONS: Record<SectorKey, SectorContent> = {
       {
         q: { tr: 'Aylık ücret nedir?', en: 'What is the monthly fee?' },
         a: {
-          tr: 'Meta + Google reklam yönetimi 10.999 TL/ay (£150) ve asistan sistem bedeli 649 TL/ay (£9,90). Asistanda kurulum ücreti yoktur; reklam bütçesi doğrudan platforma ödenir.',
-          en: 'Meta + Google ads management is £150/month plus the £9.90/month assistant system fee. There is no setup fee for the assistant; ad spend is paid directly to the platform.',
+          tr: 'Meta + Google reklam yönetimi 10.999 TL/ay (£150) ve asistan sistem bedeli 649 TL/ay (£9,90). Asistanda tek seferlik kurulum 12.999 TL’dir (£200); reklam bütçesi doğrudan platforma ödenir.',
+          en: 'Meta + Google ads management is £150/month plus the £9.90/month assistant system fee. The assistant also has a one-off £200 setup; ad spend is paid directly to the platform.',
         },
       },
       {
@@ -847,8 +847,8 @@ export const SOLUTIONS: Record<SectorKey, SectorContent> = {
       {
         q: { tr: 'Aylık ücret nedir?', en: 'What is the monthly fee?' },
         a: {
-          tr: 'WhatsApp asistanında kurulum ücreti yoktur. Aylık sistem bedeli 649 TL olur; üstüne yalnızca asistanın gönderdiği AI yanıtları sayılır (0,45 TL/yanıt, kontör paketiyle düşer). Resmî Meta/BSP ücretleri yalnızca o rota seçilirse ayrıca yansıtılır.',
-          en: 'The WhatsApp assistant has no setup fee. The monthly system fee is £9.90; on top of that only the replies the assistant sends are counted (0.7p each, lower with a bundle). Official Meta/BSP fees are passed through only if that route is chosen.',
+          tr: 'WhatsApp asistanında tek seferlik kurulum ücreti 12.999 TL’dir. Aylık sistem bedeli 649 TL olur; üstüne yalnızca asistanın gönderdiği AI yanıtları sayılır (0,45 TL/yanıt, kontör paketiyle düşer). Resmî Meta/BSP ücretleri yalnızca o rota seçilirse ayrıca yansıtılır.',
+          en: 'The WhatsApp assistant has a one-off £200 setup fee. The monthly system fee is £9.90; on top of that only the replies the assistant sends are counted (0.7p each, lower with a bundle). Official Meta/BSP fees are passed through only if that route is chosen.',
         },
       },
       {
@@ -1070,8 +1070,8 @@ export const SOLUTIONS: Record<SectorKey, SectorContent> = {
       {
         q: { tr: 'Aylık ücret nedir?', en: 'What is the monthly fee?' },
         a: {
-          tr: 'Telefon ve WhatsApp rezervasyonlarını birlikte yönetmek için iki asistan da kurulur. WhatsApp asistanında kurulum ücretsizdir, aylık sistem bedeli 649 TL ve AI yanıtı 0,45 TL olur. Sesli asistanda tek seferlik kurulum ücreti vardır, konuşma dakikaları aylık paketlerle alınır.',
-          en: 'To manage phone and WhatsApp reservations together we set up both assistants. The WhatsApp assistant has no setup fee; it is £9.90 a month plus 0.7p per AI reply. The voice assistant is a one-off setup fee plus monthly minute packs.',
+          tr: 'Telefon ve WhatsApp rezervasyonlarını birlikte yönetmek için iki asistan da kurulur. WhatsApp asistanında tek seferlik kurulum 12.999 TL, aylık sistem bedeli 649 TL ve AI yanıtı 0,45 TL olur. Sesli asistanda tek seferlik kurulum ücreti vardır, konuşma dakikaları aylık paketlerle alınır.',
+          en: 'To manage phone and WhatsApp reservations together we set up both assistants. The WhatsApp assistant is a one-off £200 setup, then £9.90 a month plus 0.7p per AI reply. The voice assistant is a one-off setup fee plus monthly minute packs.',
         },
       },
       {

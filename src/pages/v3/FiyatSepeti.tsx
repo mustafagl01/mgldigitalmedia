@@ -65,7 +65,8 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
   };
 
   const suggestionShows = money.regions.filter((r) => computeBasket(REGIONAL_PRICING[r], sel).suggestion);
-  const usage = sel.items.some((id) => ['paket', 'whatsapp', 'bulma', 'mail', 'telefon', 'teklif', 'hatirlatma', 'reklamtalep'].includes(id));
+  // Kullanım notu: web sitesi ve reklam dışında her işte var (telefonunki dakika paketinde).
+  const usage = sel.items.some((id) => !['meta', 'google', 'telefon', 'tek', 'kurumsal', 'entegre'].includes(id));
   const ads = sel.items.some((id) => id === 'meta' || id === 'google');
 
   const totals = (
@@ -83,6 +84,9 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
           <dt>{t('Yıllık (2. yıldan)', 'Yearly (from year 2)')}</dt>
           <dd data-total="yearly"><Amount money={money} value={total('yearly')} isEN={isEN} /></dd>
         </div>
+      )}
+      {shape.quoted && (
+        <p className="pick-totals__note">{t('Görüşmede belirlenecek işler toplama dahil değil.', 'Items priced after we talk are not in the totals.')}</p>
       )}
     </dl>
   );
@@ -113,7 +117,7 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
                     )}
                   </div>
                   {l.kind === 'quoted' ? (
-                    <div>{t('Görüşerek', 'To be discussed')}</div>
+                    <div>{t('Görüşmede belirlenir', 'Priced after we talk')}</div>
                   ) : (
                     <div className="pick-line__prices">
                       {l.setup !== 0 && <div><span>{t('Kurulum', 'Setup')}</span><Amount money={money} isEN={isEN} from={l.from} value={(p) => computeBasket(p, sel).lines.find((x) => x.id === l.id)?.setup ?? 0} /></div>}
@@ -138,7 +142,11 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
             {money.ready && suggestionShows.length > 0 && (
               <div className="pick-suggest">
                 <strong>{t('Paket daha uygun olabilir', 'The package may cost less')}{dual && ` (${suggestionShows.map((r) => CUR_NAME[r]).join(', ')})`}</strong>
-                <p>{t('“Uçtan uca otomasyon” paketine geçerseniz ilk yıl toplamınız düşer (paketin başlangıç fiyatıyla). Pakette süre taahhüdü yok.', 'Switching to “End-to-end automation” lowers your first-year total (at the package starting price). The package has no minimum term.')}</p>
+                <p>
+                  {sel.items.includes('teklif')
+                    ? t('“Uçtan uca otomasyon” paketine teklif hazırlama da dahildir ve aylık toplamınız düşer. Aşağıdaki ilk tutarlar teklif hazırlamayı içermez. Süre taahhüdü yok.', '“End-to-end automation” includes quote preparation and lowers your monthly total. The first figures below do not include quote preparation. No minimum term.')
+                    : t('“Uçtan uca otomasyon” paketine geçerseniz ilk yıl toplamınız düşer (paketin başlangıç fiyatıyla). Teklif hazırlama da dahildir. Süre taahhüdü yok.', 'Switching to “End-to-end automation” lowers your first-year total (at the package starting price). Quote preparation is included too. No minimum term.')}
+                </p>
                 {(['setup', 'monthly'] as const).map((k) => (
                   <div key={k} className="pick-suggest__row">
                     <span>{k === 'setup' ? t('Kurulum', 'Setup') : t('Aylık', 'Monthly')}</span>
@@ -153,7 +161,8 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
             )}
 
             <ul className="pick-notes">
-              {usage && <li>{t('Kullanım ücretleri (yapay zeka, WhatsApp mesajları, firma verisi) size aittir.', 'Usage fees (AI, WhatsApp messages, business data) are paid by you.')}</li>}
+              {usage && <li>{t('Yapay zeka, mesaj ve firma verisi gibi kullanım ücretleri size aittir.', 'You pay usage fees such as AI, messages and business data.')}</li>}
+              {sel.items.includes('whatsapp') && <li>{t('WhatsApp yapay zeka cevapları yanıt paketinden ya da yanıt başına ödenir; ikinci bir yapay zeka ücreti yoktur.', 'WhatsApp AI replies are paid from a bundle or per reply; there is no second AI charge for them.')}</li>}
               {ads && <li>{t('Reklam bütçesi ve görsel/video yapay zeka kullanımı size aittir.', 'Ad budget and image/video AI usage are paid by you.')}</li>}
               <li>{t('Ödeme burada alınmaz. Kesin fiyat ve koşullar yazılı teklifte belirtilir.', 'No payment is taken here. Final price and terms are set out in a written quote.')}</li>
             </ul>
