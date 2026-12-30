@@ -67,6 +67,16 @@ export function formatAmount(value: number, region: PricingRegionCode, from: boo
   return isEN ? `from ${sign}${p}` : `${sign}${p}${ablativeTR(value)}`;
 }
 
+/** Üstü çizili eski fiyat; ekran okuyucu için önünde açıklaması var. */
+export function Was({ label, ...props }: AmountProps & { label: string }) {
+  return (
+    <s className="pick-was">
+      <span className="pick-sr">{label}: </span>
+      <Amount {...props} />
+    </s>
+  );
+}
+
 export function Amount({ money, value, suffix, from = false, isEN, format }: AmountProps) {
   if (!money.ready) return <span className="pick-amt" aria-busy="true">…</span>;
   return (

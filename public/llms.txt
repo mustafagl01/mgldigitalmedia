@@ -113,7 +113,7 @@ Enterprise or custom-scope requests (high ad budgets, multi-location campaigns, 
 MGL operates a managed B2B outreach service that discovers target businesses, reviews factual website signals, prepares concise first-touch and follow-up emails, applies suppression and mailbox health rules, and tracks replies in a private client portal. Clients can monitor results and pause pending sends; only MGL can configure sources, limits, mailboxes, launch, or restart live campaigns.
 
 - Product page: https://mgl-ai.com/ai-musteri-bulma-mail-takip
-- Lead finding, or outreach and follow-up email: 18,500 TRY / £500 setup + 3,500 TRY / £100 per month each; both together 35,000 TRY / £950 + 4,900 TRY / £149 per month. Usage fees (AI, business data) are paid by the client
+- Lead finding, or outreach and follow-up email: 25,000 TRY / £800 setup + 3,500 TRY / £120 per month each; both together 45,000 TRY / £1,450 + 5,900 TRY / £219 per month. Usage fees (AI, business data) are paid by the client
 - The system runs on the client's own domain and mailbox, so sender reputation and data stay with the client
 - Domain, mailbox and paid data/API costs are the client's and are separate
 - Fully managed campaigns are not sold as a standalone plan; they are scoped through the free business check-up

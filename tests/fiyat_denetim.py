@@ -115,7 +115,7 @@ def tap(page, selector):
     page.click(selector)
 
 def fill(page):
-    for item in ['teklif', 'hatirlatma', 'bulma', 'mail', 'baska', 'meta', 'google', 'whatsapp', 'telefon', 'entegre']:
+    for item in ['teklif', 'hatirlatma', 'reklamtalep', 'bulma', 'mail', 'baska', 'meta', 'google', 'whatsapp', 'telefon', 'entegre']:
         tap(page, f'[data-item="{item}"] .pick-add')
     tap(page, '[data-item="telefon"] label')
 
@@ -157,6 +157,34 @@ with sync_playwright() as p:
     check('₺9.900' in page.inner_text('.pick-totals'), 'öneri: paket toplamı yanlış')
     ctx.close()
 
+    # Paket kartı, paketle reklam fiyatı ve iki para biriminde öneri
+    for country, width in [(c, w) for c in ('TR', 'GB') for w in (360, 390, 1280)]:
+        tag = f"paket {country} {width}"
+        ctx, page, errors = open_page(browser, country, width, '/fiyatlandirma/?s=paket,meta')
+        card = page.inner_text('[data-item="paket"]')
+        for part in (['₺109.800', '₺14.429', '₺9.800', '₺4.529'] if country == 'TR' else ['£3,098', '£475.90', '£148', '£76.90']):
+            check(part in card, f'{tag}: kartta {part} yok')
+        total = '₺14.900' if country == 'TR' else '£474'
+        check(total in page.inner_text('.pick-totals'), f'{tag}: meta toplamı yanlış')
+        check(page.locator('[data-item="meta"] .pick-was').count() == 1, f'{tag}: üstü çizili fiyat yok')
+        if width < 1000:
+            page.click('.pick-basket__toggle'); page.wait_for_timeout(300)
+        check(re.search('pakete özel|with the package', page.inner_text('.pick-lines'), re.I), f'{tag}: sepette Pakete özel yok')
+        measure(page, tag + ' liste')
+        if width < 1000:
+            page.click('.pick-basket__toggle')
+        tap(page, '[data-item="google"] .pick-add')
+        check(('₺18.400' if country == 'TR' else '£514') in page.inner_text('.pick-totals'), f'{tag}: meta+google toplamı yanlış')
+        measure(page, tag + ' meta+google')
+        page.goto(BASE + '/fiyatlandirma/?s=teklif,hatirlatma,reklamtalep,bulma,mail,whatsapp', wait_until='networkidle')
+        page.wait_for_selector('.pick-item')
+        if width < 1000:
+            page.click('.pick-basket__toggle'); page.wait_for_timeout(300)
+        check(page.locator('.pick-suggest').count() == 1, f'{tag}: öneri yok')
+        measure(page, tag + ' öneri')
+        check(not errors, f"{tag}: JS hatası {errors[:2]}")
+        ctx.close()
+
     # Sahibine özel görünüm
     for width in (360, 390, 1280):
         tag = f"sahip {width}"
@@ -190,6 +218,26 @@ with sync_playwright() as p:
         page.goto(BASE + '/fiyatlandirma/?gorunum=normal', wait_until='networkidle')
         check(page.locator('.pick-owner').count() == 0, tag + ': ?gorunum=normal kapatmadı')
         check(not errors, f"{tag}: JS hatası {errors[:2]}")
+        ctx.close()
+
+    # Ekran görüntüleri: paket kartı ve paket + Meta sepeti
+    for name, path in [('390-TL-paket', '/fiyatlandirma/?s=paket,meta'), ('390-sahip-paket', '/fiyatlandirma/?s=paket,meta&gorunum=ikili')]:
+        ctx, page, _ = open_page(browser, 'TR', 390, path, 844)
+        page.click('.cookie-consent .btn-ghost')
+        page.wait_for_timeout(800)
+        page.screenshot(path=str(OUT / f'{name}-ust.png'))
+        page.evaluate("document.querySelector('[data-item=\"paket\"]').scrollIntoView({block: 'start', behavior: 'instant'})")
+        page.evaluate("window.scrollBy({top: -80, behavior: 'instant'})")
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(OUT / f'{name}-kart.png'))
+        page.set_viewport_size({'width': 390, 'height': 1300})
+        page.evaluate("document.querySelector('[data-item=\"paket\"]').scrollIntoView({block: 'start', behavior: 'instant'})")
+        page.evaluate("window.scrollBy({top: -80, behavior: 'instant'})")
+        page.wait_for_timeout(400)
+        page.screenshot(path=str(OUT / f'{name}-kart-uzun.png'))
+        page.set_viewport_size({'width': 390, 'height': 844})
+        page.click('.pick-basket__toggle'); page.wait_for_timeout(300)
+        page.screenshot(path=str(OUT / f'{name}-sepet.png'))
         ctx.close()
 
     # Ekran görüntüleri

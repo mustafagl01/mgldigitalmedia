@@ -5,7 +5,7 @@ import { ITEMS } from '../../content/fiyatSecici';
 import { REGIONAL_PRICING, type PricingRegionCode, type RegionalPricing } from '../../config/pricing';
 import { whatsappLink } from '../pricing/shared';
 import { useV3 } from '../../components/v3/parts';
-import { Amount, CUR_NAME, type Money } from './fiyatParts';
+import { Amount, Was, CUR_NAME, type Money } from './fiyatParts';
 
 /* Sepet: telefonda alta yapışık çubuk, geniş ekranda yan sütun. Ödeme yok; liste WhatsApp'a gider. */
 
@@ -65,7 +65,7 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
   };
 
   const suggestionShows = money.regions.filter((r) => computeBasket(REGIONAL_PRICING[r], sel).suggestion);
-  const usage = sel.items.some((id) => ['paket', 'whatsapp', 'bulma', 'mail', 'telefon', 'teklif', 'hatirlatma'].includes(id));
+  const usage = sel.items.some((id) => ['paket', 'whatsapp', 'bulma', 'mail', 'telefon', 'teklif', 'hatirlatma', 'reklamtalep'].includes(id));
   const ads = sel.items.some((id) => id === 'meta' || id === 'google');
 
   const totals = (
@@ -117,7 +117,13 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
                   ) : (
                     <div className="pick-line__prices">
                       {l.setup !== 0 && <div><span>{t('Kurulum', 'Setup')}</span><Amount money={money} isEN={isEN} from={l.from} value={(p) => computeBasket(p, sel).lines.find((x) => x.id === l.id)?.setup ?? 0} /></div>}
-                      {l.monthly !== 0 && <div><span>{t('Aylık', 'Monthly')}</span><Amount money={money} isEN={isEN} from={l.from} value={(p) => computeBasket(p, sel).lines.find((x) => x.id === l.id)?.monthly ?? 0} /></div>}
+                      {l.monthly !== 0 && (
+                        <div>
+                          <span>{l.normalMonthly !== undefined ? t('Aylık · Pakete özel', 'Monthly · with the package') : t('Aylık', 'Monthly')}</span>
+                          {l.normalMonthly !== undefined && <Was label={t('Normal fiyat', 'Normal price')} money={money} isEN={isEN} value={(p) => computeBasket(p, sel).lines.find((x) => x.id === l.id)?.normalMonthly ?? 0} />}
+                          <Amount money={money} isEN={isEN} from={l.from} value={(p) => computeBasket(p, sel).lines.find((x) => x.id === l.id)?.monthly ?? 0} />
+                        </div>
+                      )}
                       {l.yearly !== 0 && <div><span>{t('Yıllık (2. yıldan)', 'Yearly (from year 2)')}</span><Amount money={money} isEN={isEN} value={(p) => computeBasket(p, sel).lines.find((x) => x.id === l.id)?.yearly ?? 0} /></div>}
                     </div>
                   )}
@@ -132,7 +138,16 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
             {money.ready && suggestionShows.length > 0 && (
               <div className="pick-suggest">
                 <strong>{t('Paket daha uygun olabilir', 'The package may cost less')}{dual && ` (${suggestionShows.map((r) => CUR_NAME[r]).join(', ')})`}</strong>
-                <p>{t('Ayrı seçtiklerinizin ilk yıl toplamı, “Uçtan uca otomasyon” paketinin başlangıç fiyatını geçiyor. Pakette en az süre 12 aydır.', 'Over the first year, your separate picks cost more than the starting price of “End-to-end automation”. The package has a 12-month minimum.')}</p>
+                <p>{t('“Uçtan uca otomasyon” paketine geçerseniz ilk yıl toplamınız düşer (paketin başlangıç fiyatıyla). Pakette en az süre 12 aydır.', 'Switching to “End-to-end automation” lowers your first-year total (at the package starting price). The package has a 12-month minimum.')}</p>
+                {(['setup', 'monthly'] as const).map((k) => (
+                  <div key={k} className="pick-suggest__row">
+                    <span>{k === 'setup' ? t('Kurulum', 'Setup') : t('Aylık', 'Monthly')}</span>
+                    <Amount money={money} isEN={isEN} value={(p) => computeBasket(p, sel)[k]} />
+                    <span aria-hidden="true">→</span>
+                    <span className="pick-sr">{t('paketle', 'with the package')}</span>
+                    <Amount money={money} isEN={isEN} value={(p) => computeBasket(p, switchToPackage(sel))[k]} />
+                  </div>
+                ))}
                 <button type="button" onClick={() => setSel(switchToPackage(sel))}>{t('Pakete geç', 'Switch to the package')}</button>
               </div>
             )}

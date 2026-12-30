@@ -27,7 +27,7 @@ export function quoteMessage(sel: Selection, region: PricingRegionCode, isEN: bo
     if (l.kind === 'quoted') return `- ${lineName(l, sel, isEN)}: ${t('görüşerek', 'to be discussed')}`;
     const parts = [
       l.setup ? `${t('kurulum', 'setup')} ${money(l.setup, l.from)}` : '',
-      l.monthly ? `${t('aylık', 'monthly')} ${money(l.monthly, l.from)}` : '',
+      l.monthly ? `${t('aylık', 'monthly')} ${money(l.monthly, l.from)}${l.normalMonthly !== undefined ? ` (${t('pakete özel', 'with the package')})` : ''}` : '',
       l.yearly ? `${t('yıllık (2. yıldan)', 'yearly (from year 2)')} ${money(l.yearly)}` : '',
     ].filter(Boolean);
     const inside = l.id === 'paket'

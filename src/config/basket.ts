@@ -6,7 +6,7 @@ import type { PackageTierKey, RegionalPricing } from './pricing';
 
 export const ITEM_IDS = [
   'paket',
-  'teklif', 'hatirlatma', 'bulma', 'mail', 'baska',
+  'teklif', 'hatirlatma', 'reklamtalep', 'bulma', 'mail', 'baska',
   'meta', 'google',
   'whatsapp', 'telefon',
   'tek', 'kurumsal', 'entegre',
@@ -14,7 +14,7 @@ export const ITEM_IDS = [
 export type ItemId = (typeof ITEM_IDS)[number];
 
 /** "Uçtan uca otomasyon" içinde gelen, ayrıca ücret alınmayan kalemler. */
-export const PACKAGE_CONTENTS: ItemId[] = ['teklif', 'hatirlatma', 'bulma', 'mail', 'whatsapp'];
+export const PACKAGE_CONTENTS: ItemId[] = ['teklif', 'hatirlatma', 'whatsapp', 'reklamtalep', 'bulma', 'mail'];
 export const WEB_ITEMS: ItemId[] = ['tek', 'kurumsal', 'entegre'];
 
 export const MINUTE_PACKS = [200, 500, 1000] as const;
@@ -31,9 +31,12 @@ export type Line = Amount & {
   kind: 'item' | 'discount' | 'quoted' | 'extra';
   /** Fiyat "…den başlayan". */
   from?: boolean;
+  /** Paketle birlikte indirimli satırda, paketsiz aylık fiyat (üstü çizili gösterilir). */
+  normalMonthly?: number;
 };
 
-export type Suggestion = { itemsFirstYear: number; packageFirstYear: number };
+/** Şimdiki seçimin toplamı ile pakete geçilince çıkacak toplam. */
+export type Suggestion = { current: Amount; withPackage: Amount };
 
 export type Basket = Amount & {
   lines: Line[];
@@ -63,6 +66,7 @@ const TIER: Partial<Record<ItemId, PackageTierKey>> = {
   paket: 'automation-complex',
   teklif: 'automation-connected',
   hatirlatma: 'automation',
+  reklamtalep: 'automation',
   meta: 'ads-meta',
   google: 'ads-google',
   whatsapp: 'whatsapp',
@@ -96,6 +100,23 @@ export function bundleDiscount(pricing: RegionalPricing, pair: 'mail' | 'reklam'
   return amount(0, p['ads-both'].price - p['ads-meta'].price - p['ads-google'].price);
 }
 
+const isAd = (id: ItemId) => id === 'meta' || id === 'google';
+
+/** Paket seçiliyken reklam kaleminin ve ikili indirimin paket fiyatı. */
+function adLine(pricing: RegionalPricing, id: 'meta' | 'google' | 'indirim-reklam') {
+  const { single, both } = pricing.packageAds;
+  if (id === 'indirim-reklam') {
+    return { monthly: both - single * 2, normalMonthly: bundleDiscount(pricing, 'reklam').monthly };
+  }
+  return { monthly: single, normalMonthly: itemAmount(pricing, id).monthly };
+}
+
+/** Paket içeriği tek tek alınsaydı (birlikte indirimleri dahil) ne tutardı. */
+export function separateTotal(pricing: RegionalPricing): Amount {
+  const b = computeBasket(pricing, addAll(EMPTY_SELECTION, PACKAGE_CONTENTS));
+  return amount(b.setup, b.monthly, b.yearly);
+}
+
 const sum = (lines: Amount[]): Amount =>
   lines.reduce((t, l) => amount(t.setup + l.setup, t.monthly + l.monthly, t.yearly + l.yearly), amount());
 
@@ -116,30 +137,36 @@ export function computeBasket(pricing: RegionalPricing, sel: Selection): Basket 
       kind: 'item',
       from: TIER[id] ? pricing.packages[TIER[id]!].priceFrom : false,
       ...itemAmount(pricing, id, sel.minutes),
+      ...(isAd(id) && sel.items.includes('paket') ? adLine(pricing, id as 'meta' | 'google') : {}),
     });
     if (id === 'mail' && has('bulma')) {
       lines.push({ id: 'indirim-mail', kind: 'discount', ...bundleDiscount(pricing, 'mail') });
     }
     if (id === 'google' && has('meta')) {
-      lines.push({ id: 'indirim-reklam', kind: 'discount', ...bundleDiscount(pricing, 'reklam') });
+      lines.push({
+        id: 'indirim-reklam',
+        kind: 'discount',
+        ...bundleDiscount(pricing, 'reklam'),
+        ...(sel.items.includes('paket') ? adLine(pricing, 'indirim-reklam') : {}),
+      });
     }
     if (id === 'telefon' && sel.printer) {
       lines.push({ id: 'yazici', kind: 'extra', ...amount(pricing.thermalPrinterPrice) });
     }
   }
 
-  // Öneri: ayrı seçilen paket içeriği, ilk yıl toplamında paketi geçiyorsa.
+  const total = sum(lines);
+
+  // Öneri: pakete geçmek (reklamdaki paket fiyatı dahil) ilk yıl toplamını düşürüyorsa.
   let suggestion: Suggestion | null = null;
   if (!sel.items.includes('paket')) {
-    const covered = lines.filter(
-      (l) => PACKAGE_CONTENTS.includes(l.id as ItemId) || l.id === 'indirim-mail',
-    );
-    const itemsFirstYear = firstYear(sum(covered));
-    const packageFirstYear = firstYear(itemAmount(pricing, 'paket'));
-    if (itemsFirstYear > packageFirstYear) suggestion = { itemsFirstYear, packageFirstYear };
+    const next = computeBasket(pricing, switchToPackage(sel));
+    if (firstYear(total) > firstYear(next)) {
+      suggestion = { current: total, withPackage: amount(next.setup, next.monthly, next.yearly) };
+    }
   }
 
-  return { lines, ...sum(lines), from: lines.some((l) => l.from), suggestion };
+  return { lines, ...total, from: lines.some((l) => l.from), suggestion };
 }
 
 /** Öneri kabul edilince: paket eklenir; kapsadığı kalemler "pakete dahil" olur. */

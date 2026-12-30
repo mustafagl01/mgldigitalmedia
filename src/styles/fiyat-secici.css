@@ -34,6 +34,25 @@
 .pick-amt.is-dual > span { padding: 1px 8px; border-radius: var(--r-sm); background: var(--paper-2); white-space: nowrap; font-size: .95rem; }
 .pick-amt.is-dual > span[data-cur="TR"] { background: var(--ember-soft); }
 
+.pick-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pick-was { margin-left: auto; text-decoration: none; }
+.pick-was .pick-amt, .pick-was .pick-amt > span { text-decoration: line-through; color: var(--fg-3); font-weight: 500; font-size: .92rem; }
+.pick-was + .pick-amt { margin-left: 0; }
+
+.pick-inside { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 20px; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
+.pick-inside li { position: relative; padding-left: 20px; font-size: .88rem; line-height: 1.45; color: var(--fg-2); }
+.pick-inside li::before { content: '✓'; position: absolute; left: 0; color: var(--v3-ok); font-weight: 700; }
+.pick-inside strong { display: block; color: var(--ink); font-weight: 600; }
+.pick-separate { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--r-md); background: var(--paper-2); font-size: .9rem; }
+.pick-separate > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; color: var(--fg-3); }
+.pick-saving, .pick-saving .pick-amt { color: var(--v3-ok); }
+.pick-prices .pick-saving span:not(.pick-amt):not(.pick-amt span) { color: var(--v3-ok); font-weight: 600; }
+.pick-item .pick-prices__note { font-size: .82rem; color: var(--fg-3); }
+.pick-prices__note .pick-amt { display: inline-flex; margin: 0; font-size: inherit; vertical-align: baseline; }
+.pick-suggest__row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 6px; }
+.pick-suggest__row > span:first-child { flex: 1; }
+.pick-suggest__row .pick-amt { margin: 0; font-size: .92rem; }
+
 .pick-add { min-height: 46px; width: 100%; border: 1px solid var(--ink); border-radius: var(--r-md); background: #fff; color: var(--ink); font-size: 15px; font-weight: 600; }
 .pick-add:hover { background: var(--paper-2); }
 .pick-add[aria-pressed="true"], .pick-add:disabled { background: var(--v3-route); border-color: var(--v3-route); color: #fff; }

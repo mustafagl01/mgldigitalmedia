@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { Seo, breadcrumbSchema } from '../../components/seo/Seo';
 import { KapanisBandi, useV3 } from '../../components/v3/parts';
 import {
-  EMPTY_SELECTION, MINUTE_PACKS, addAll, decodeSelection, encodeSelection, isIncluded, itemAmount, toggle,
+  EMPTY_SELECTION, MINUTE_PACKS, addAll, decodeSelection, encodeSelection, isIncluded, itemAmount, separateTotal, toggle,
   type ItemId, type Selection,
 } from '../../config/basket';
 import { type RegionalPricing } from '../../config/pricing';
 import { formatUnitRate } from '../../utils/formatPrice';
-import { GROUPS, ITEMS } from '../../content/fiyatSecici';
-import { Amount, useMoney, useOwnerView, type Money } from './fiyatParts';
+import { GROUPS, ITEMS, PACKAGE_ROWS } from '../../content/fiyatSecici';
+import { Amount, Was, useMoney, useOwnerView, type Money } from './fiyatParts';
 import { FiyatSepeti } from './FiyatSepeti';
 import '../../styles/fiyat-secici.css';
 
@@ -89,17 +89,23 @@ type CardProps = { sel: Selection; setSel: (s: Selection) => void; money: Money 
 function Combo({ ids, sel, setSel, money }: CardProps & { ids: ['bulma', 'mail'] | ['meta', 'google'] }) {
   const { isEN, t } = useV3();
   const mail = ids[0] === 'bulma';
-  if (!mail || !sel.items.includes('paket')) {
+  const inPackage = sel.items.includes('paket');
+  if (!mail || !inPackage) {
     const both = ids.every((id) => sel.items.includes(id));
     const setup = (p: RegionalPricing) => p.outreach.both.setupFee;
-    const monthly = (p: RegionalPricing) => (mail ? p.outreach.both.price : p.packages['ads-both'].price);
+    const normal = (p: RegionalPricing) => (mail ? p.outreach.both.price : p.packages['ads-both'].price);
+    const monthly = (p: RegionalPricing) => (mail || !inPackage ? normal(p) : p.packageAds.both);
     return (
       <div className="pick-combo">
         <div>
           <strong>{mail ? t('Müşteri bulma + tanıtım maili birlikte', 'Lead finding + outreach email together') : t('Meta + Google birlikte', 'Meta + Google together')}</strong>
           <div className="pick-prices">
             {mail && <div><span>{t('Kurulum', 'Setup')}</span><Amount money={money} value={setup} isEN={isEN} /></div>}
-            <div><span>{t('Aylık', 'Monthly')}</span><Amount money={money} value={monthly} isEN={isEN} /></div>
+            <div>
+              <span>{!mail && inPackage ? t('Aylık · Pakete özel', 'Monthly · with the package') : t('Aylık', 'Monthly')}</span>
+              {!mail && inPackage && <Was label={t('Normal fiyat', 'Normal price')} money={money} value={normal} isEN={isEN} />}
+              <Amount money={money} value={monthly} isEN={isEN} />
+            </div>
           </div>
           <p>{t('İkisi seçilince indirim kendiliğinden düşer.', 'The discount applies automatically when both are picked.')}</p>
         </div>
@@ -121,6 +127,8 @@ function ItemCard({ id, sel, setSel, flip, money }: CardProps & { id: ItemId; fl
   const from = id === 'paket';
   const part = (key: 'setup' | 'monthly' | 'yearly') => (p: RegionalPricing) => itemAmount(p, id, sel.minutes)[key];
   const isWeb = id === 'tek' || id === 'kurumsal' || id === 'entegre';
+  const isAd = id === 'meta' || id === 'google';
+  const special = isAd && sel.items.includes('paket');
 
   return (
     <article className={`pick-item ${added && !included ? 'is-added' : ''} ${included ? 'is-included' : ''} ${id === 'paket' ? 'is-package' : ''}`} data-item={id}>
@@ -130,17 +138,44 @@ function ItemCard({ id, sel, setSel, flip, money }: CardProps & { id: ItemId; fl
         <p className="pick-item__terms">{item.terms[lang]}</p>
       </div>
 
+      {id === 'paket' && <PackageDetail money={money} />}
+
       {id !== 'baska' && (
         <div className="pick-prices">
-          {id !== 'meta' && id !== 'google' && id !== 'whatsapp' ? (
+          {id === 'paket' ? null : !isAd && id !== 'whatsapp' ? (
             <div><span>{t('Kurulum', 'Setup')}</span><Amount money={money} value={part('setup')} from={from} isEN={isEN} /></div>
           ) : (
             <div><span>{t('Kurulum', 'Setup')}</span><b>{t('Yok', 'None')}</b></div>
           )}
           {isWeb ? (
             <div><span>{t('Yıllık barındırma (2. yıldan)', 'Yearly hosting (from year 2)')}</span><Amount money={money} value={part('yearly')} isEN={isEN} /></div>
-          ) : (
+          ) : special ? (
+            <div>
+              <span>{t('Aylık · Pakete özel', 'Monthly · with the package')}</span>
+              <Was label={t('Normal fiyat', 'Normal price')} money={money} value={part('monthly')} isEN={isEN} />
+              <Amount money={money} value={(p) => p.packageAds.single} isEN={isEN} />
+            </div>
+          ) : id !== 'paket' && (
             <div><span>{id === 'telefon' ? t('Aylık dakika paketi', 'Monthly minute pack') : t('Aylık', 'Monthly')}</span><Amount money={money} value={part('monthly')} from={from} isEN={isEN} /></div>
+          )}
+          {id === 'paket' && (
+            <>
+              <div><span>{t('Kurulum', 'Setup')}</span><Amount money={money} value={part('setup')} from isEN={isEN} /></div>
+              <div><span>{t('Aylık', 'Monthly')}</span><Amount money={money} value={part('monthly')} from isEN={isEN} /></div>
+              <div className="pick-saving">
+                <span>{t('Kazanç: kurulum', 'You save: setup')}</span>
+                <Amount money={money} isEN={isEN} value={(p) => separateTotal(p).setup - itemAmount(p, 'paket').setup} />
+              </div>
+              <div className="pick-saving">
+                <span>{t('Kazanç: aylık', 'You save: monthly')}</span>
+                <Amount money={money} isEN={isEN} value={(p) => separateTotal(p).monthly - itemAmount(p, 'paket').monthly} />
+              </div>
+              <p className="pick-prices__note">
+                {t('Kazanç paketin başlangıç fiyatına göredir. Paketle Meta reklam yönetimi', 'Savings are against the starting price. With the package, Meta ads management is')}{' '}
+                <Amount money={money} isEN={isEN} value={(p) => p.packageAds.single} />{t(', Meta + Google', ', Meta + Google')}{' '}
+                <Amount money={money} isEN={isEN} value={(p) => p.packageAds.both} /> {t('(aylık).', '(a month).')}
+              </p>
+            </>
           )}
         </div>
       )}
@@ -181,5 +216,25 @@ function ItemCard({ id, sel, setSel, flip, money }: CardProps & { id: ItemId; fl
         </button>
       )}
     </article>
+  );
+}
+
+/** Paket kartı: içindeki kalemler ve tek tek alınsa ne tutacağı. */
+function PackageDetail({ money }: { money: Money }) {
+  const { isEN, t } = useV3();
+  const lang = isEN ? 'en' : 'tr';
+  return (
+    <>
+      <ul className="pick-inside">
+        {PACKAGE_ROWS.map((r) => (
+          <li key={r.title.tr}><strong>{r.title[lang]}</strong> <span>{r.text[lang]}</span></li>
+        ))}
+      </ul>
+      <div className="pick-separate">
+        <strong>{t('Tek tek alınsa', 'Bought one by one')}</strong>
+        <div><span>{t('Kurulum', 'Setup')}</span><Was label={t('Tek tek alınsa', 'Bought one by one')} money={money} value={(p) => separateTotal(p).setup} isEN={isEN} /></div>
+        <div><span>{t('Aylık', 'Monthly')}</span><Was label={t('Tek tek alınsa', 'Bought one by one')} money={money} value={(p) => separateTotal(p).monthly} isEN={isEN} /></div>
+      </div>
+    </>
   );
 }

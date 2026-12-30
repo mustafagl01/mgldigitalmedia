@@ -7,8 +7,8 @@ export const ITEMS: Record<ItemId, { name: L; text: L; terms: L }> = {
   paket: {
     name: { tr: 'Uçtan uca otomasyon', en: 'End-to-end automation' },
     text: {
-      tr: 'Teklif hazırlama, teklif takibi, WhatsApp asistanı, müşteri bulma ve tanıtım maili tek pakette.',
-      en: 'Quote preparation, quote follow-up, WhatsApp assistant, lead finding and outreach email in one package.',
+      tr: 'Tekliften müşteri bulmaya kadar bütün süreç tek pakette.',
+      en: 'The whole process, from quotes to finding customers, in one package.',
     },
     terms: { tr: 'Tek süreçle 14 gün ücretsiz deneme · en az 12 ay', en: 'Free 14-day trial on one process · 12-month minimum' },
   },
@@ -25,6 +25,14 @@ export const ITEMS: Record<ItemId, { name: L; text: L; terms: L }> = {
     text: {
       tr: 'Cevap gelmeyen teklife ve geciken ödemeye nazik hatırlatma gider.',
       en: 'Polite reminders go out for unanswered quotes and late payments.',
+    },
+    terms: { tr: 'Canlı demo · 14 gün içinde kurulum ücreti iadesi · en az 3 ay', en: 'Live demo · setup fee refundable within 14 days · 3-month minimum' },
+  },
+  reklamtalep: {
+    name: { tr: 'Reklamdan gelen talepler', en: 'Leads from your ads' },
+    text: {
+      tr: 'Meta reklamınızdaki formu dolduran kişiye otomatik mail veya WhatsApp mesajı gider, cevap gelmezse takip edilir.',
+      en: 'Anyone who fills in the form on your Meta ad gets an automatic email or WhatsApp message, with a follow-up if there is no reply.',
     },
     terms: { tr: 'Canlı demo · 14 gün içinde kurulum ücreti iadesi · en az 3 ay', en: 'Live demo · setup fee refundable within 14 days · 3-month minimum' },
   },
@@ -92,6 +100,38 @@ export const ITEMS: Record<ItemId, { name: L; text: L; terms: L }> = {
   },
 };
 
+/** Paket kartındaki içerik satırları (kalem başına bir kısa cümle). */
+export const PACKAGE_ROWS: { title: L; text: L }[] = [
+  {
+    title: { tr: 'Teklif hazırlama', en: 'Quote preparation' },
+    text: { tr: 'Gelen listeden onayınıza hazır taslak çıkar.', en: 'A draft quote from each request, ready to approve.' },
+  },
+  {
+    title: { tr: 'Teklifin iletilmesi ve takibi', en: 'Sending and following up quotes' },
+    text: { tr: 'Teklif gider; cevapsız teklif ve geciken ödeme hatırlatılır.', en: 'Quotes go out; unanswered quotes and late payments are chased.' },
+  },
+  {
+    title: { tr: 'WhatsApp asistanı', en: 'WhatsApp assistant' },
+    text: { tr: 'Yazan müşteriye cevap verir, randevu veya sipariş alır.', en: 'Replies to customers and takes bookings or orders.' },
+  },
+  {
+    title: { tr: 'Reklamdan gelen talepler', en: 'Leads from your ads' },
+    text: { tr: 'Formu dolduran kişiye otomatik mesaj gider ve takip edilir.', en: 'Form leads get an automatic message and a follow-up.' },
+  },
+  {
+    title: { tr: 'Müşteri bulma', en: 'Lead finding' },
+    text: { tr: 'Size uygun firmaların listesi hazırlanır.', en: 'A list of businesses that fit you.' },
+  },
+  {
+    title: { tr: 'Tanıtım ve takip maili', en: 'Outreach and follow-up email' },
+    text: { tr: 'Firmalara sizi tanıtan mail ve takip maili gider.', en: 'Introductory and follow-up emails to those businesses.' },
+  },
+  {
+    title: { tr: 'Yönetim paneli', en: 'Management panel' },
+    text: { tr: 'Teklifleri ve talepleri tek ekrandan görürsünüz.', en: 'See your quotes and leads on one screen.' },
+  },
+];
+
 export type Group = { key: string; title: L; items: ItemId[]; note?: L; more?: { href: string; label: L } };
 
 export const GROUPS: Group[] = [
@@ -99,7 +139,7 @@ export const GROUPS: Group[] = [
   {
     key: 'otomasyon',
     title: { tr: 'Otomasyon', en: 'Automation' },
-    items: ['teklif', 'hatirlatma', 'bulma', 'mail', 'baska'],
+    items: ['teklif', 'hatirlatma', 'reklamtalep', 'bulma', 'mail', 'baska'],
     note: {
       tr: 'Aylık ücrete barındırma, izleme, arıza müdahalesi ve destek dahildir. SMS veya resmî WhatsApp mesaj ücretleri kendi hesabınızdan ödenir.',
       en: 'The monthly fee covers hosting, monitoring, fixes and support. SMS and official WhatsApp message charges are paid from your own account.',

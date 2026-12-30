@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  EMPTY_SELECTION, addAll, computeBasket, decodeSelection, encodeSelection, isIncluded, switchToPackage, toggle,
+  EMPTY_SELECTION, PACKAGE_CONTENTS, addAll, computeBasket, decodeSelection, encodeSelection, isIncluded, separateTotal, switchToPackage, toggle,
   type ItemId,
 } from '../src/config/basket';
 import { quoteMessage } from '../src/config/basketText';
@@ -28,14 +28,14 @@ test('Meta + Google birleşik fiyata iner, iki para biriminde', () => {
 });
 
 test('müşteri bulma + mail birleşik fiyata iner', () => {
-  assert.deepEqual(totals(GB, 'bulma'), [500, 100, 0]);
-  assert.deepEqual(totals(TR, 'mail'), [18500, 3500, 0]);
-  assert.deepEqual(totals(GB, 'bulma', 'mail'), [950, 149, 0]);
-  assert.deepEqual(totals(TR, 'bulma', 'mail'), [35000, 4900, 0]);
+  assert.deepEqual(totals(GB, 'bulma'), [800, 120, 0]);
+  assert.deepEqual(totals(TR, 'mail'), [25000, 3500, 0]);
+  assert.deepEqual(totals(GB, 'bulma', 'mail'), [1450, 219, 0]);
+  assert.deepEqual(totals(TR, 'bulma', 'mail'), [45000, 5900, 0]);
 });
 
 test('paket içeriği ikinci kez ücretlendirilmez', () => {
-  const all = pick('teklif', 'hatirlatma', 'bulma', 'mail', 'whatsapp', 'paket');
+  const all = pick(...PACKAGE_CONTENTS, 'paket');
   assert.deepEqual([computeBasket(TR, all).setup, computeBasket(TR, all).monthly], [100000, 9900]);
   assert.deepEqual([computeBasket(GB, all).setup, computeBasket(GB, all).monthly], [2950, 399]);
   assert.equal(computeBasket(GB, all).from, true);
@@ -47,7 +47,7 @@ test('paket içeriği ikinci kez ücretlendirilmez', () => {
 });
 
 test('paket dışı kalemler pakete eklenir', () => {
-  assert.deepEqual(totals(GB, 'paket', 'meta'), [2950, 499, 0]);
+  assert.deepEqual(totals(GB, 'paket', 'telefon'), [3150, 459, 0]);
 });
 
 test('web sitesinde tek seçim; yıllık ücret aylığa karışmaz', () => {
@@ -70,19 +70,57 @@ test('başka bir iş: fiyat yok, toplamı değiştirmez', () => {
   assert.equal(computeBasket(TR, pick('baska')).lines[0].kind, 'quoted');
 });
 
-test('öneri: ayrı kalemler ilk yılda paketi geçince', () => {
-  const all = pick('teklif', 'hatirlatma', 'bulma', 'mail', 'whatsapp');
-  const s = computeBasket(TR, all).suggestion;
-  // 84.900 + 12 × 11.939 > 100.000 + 12 × 9.900
-  assert.deepEqual(s, { itemsFirstYear: 84900 + 12 * 11939, packageFirstYear: 218800 });
-  assert.equal(computeBasket(TR, pick('teklif', 'bulma', 'mail')).suggestion, null);
-  // GBP'de ayrı kalemlerin hepsi paketten ucuz: öneri çıkmaz.
-  assert.equal(computeBasket(GB, all).suggestion, null);
-  // Reklam paket dışıdır, öneriyi tetiklemez.
-  assert.equal(computeBasket(TR, pick('meta', 'google', 'entegre', 'telefon')).suggestion, null);
-  const switched = switchToPackage(all);
-  assert.equal(computeBasket(TR, switched).suggestion, null);
-  assert.equal(computeBasket(TR, switched).monthly, 9900);
+test('paket tek tek almaktan ucuz: kurulumda da aylıkta da, iki para biriminde', () => {
+  const round = (v: number) => Math.round(v * 100) / 100;
+  for (const [p, setup, monthly] of [[TR, 109800, 14429], [GB, 3098, 475.9]] as const) {
+    const separate = separateTotal(p);
+    assert.deepEqual([separate.setup, round(separate.monthly)], [setup, monthly]);
+    const paket = computeBasket(p, pick('paket'));
+    assert.ok(separate.setup > paket.setup, `${p.region} kurulum`);
+    assert.ok(separate.monthly > paket.monthly, `${p.region} aylık`);
+    // Birlikte indirimleri de her zaman tek tek almaktan ucuz.
+    assert.ok(p.outreach.both.setupFee < p.outreach.single.setupFee * 2);
+    assert.ok(p.outreach.both.price < p.outreach.single.price * 2);
+    assert.ok(p.packageAds.single < p.packages['ads-meta'].price);
+    assert.ok(p.packageAds.single < p.packages['ads-google'].price);
+    assert.ok(p.packageAds.both < p.packages['ads-both'].price);
+  }
+});
+
+test('reklamdan gelen talepler: hazır otomasyon fiyatı, pakete dahil', () => {
+  assert.deepEqual(totals(TR, 'reklamtalep'), [14900, 1490, 0]);
+  assert.deepEqual(totals(GB, 'reklamtalep'), [349, 49, 0]);
+  assert.equal(isIncluded(pick('paket', 'reklamtalep'), 'reklamtalep'), true);
+});
+
+test('paketle birlikte reklam paket fiyatına iner', () => {
+  assert.deepEqual(totals(TR, 'paket', 'meta'), [100000, 14900, 0]);
+  assert.deepEqual(totals(TR, 'paket', 'google'), [100000, 14900, 0]);
+  assert.deepEqual(totals(TR, 'paket', 'meta', 'google'), [100000, 18400, 0]);
+  assert.deepEqual(totals(GB, 'paket', 'meta'), [2950, 474, 0]);
+  assert.deepEqual(totals(GB, 'paket', 'google'), [2950, 474, 0]);
+  assert.deepEqual(totals(GB, 'paket', 'meta', 'google'), [2950, 514, 0]);
+  const meta = computeBasket(TR, pick('paket', 'meta')).lines.find((l) => l.id === 'meta');
+  assert.deepEqual([meta?.monthly, meta?.normalMonthly], [5000, 6499]);
+  assert.equal(computeBasket(TR, pick('meta')).lines[0].normalMonthly, undefined);
+  assert.match(quoteMessage(pick('paket', 'meta'), 'TR', false), /₺5\.000 \(pakete özel\)/);
+});
+
+test('öneri: paket seçilenlerden ucuzsa, iki para biriminde', () => {
+  for (const p of [TR, GB]) {
+    const all = pick(...PACKAGE_CONTENTS);
+    const s = computeBasket(p, all).suggestion;
+    assert.ok(s, p.region);
+    assert.ok(s.current.setup > s.withPackage.setup && s.current.monthly > s.withPackage.monthly);
+    assert.equal(computeBasket(p, switchToPackage(all)).suggestion, null);
+    // Küçük seçimde paket pahalı: öneri yok.
+    assert.equal(computeBasket(p, pick('teklif', 'hatirlatma')).suggestion, null);
+    // Reklam ve web tek başına paketi ucuz yapmaz.
+    assert.equal(computeBasket(p, pick('meta', 'google', 'entegre', 'telefon')).suggestion, null);
+    // Reklamdaki paket indirimi karşılaştırmaya girer.
+    const withAds = computeBasket(p, addAll(all, ['meta', 'google'])).suggestion;
+    assert.equal(withAds?.withPackage.monthly, p.packages['automation-complex'].price + p.packageAds.both);
+  }
 });
 
 test('adres: liste gidip gelir, para birimi yazılmaz', () => {

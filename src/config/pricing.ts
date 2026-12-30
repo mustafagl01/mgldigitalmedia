@@ -154,8 +154,13 @@ export type RegionalPricing = {
   packages: Record<PackageTierKey, PackageTier>;
   /** Müşteri bulma ve tanıtım maili (fiyat seçici). */
   outreach: OutreachPricing;
+  /** Uçtan uca paketle birlikte alınan reklam yönetiminin aylık fiyatı (fiyat seçici). */
+  packageAds: PackageAdsPricing;
   creditPacks: CreditPack[];
 };
+
+/** `single`: yalnız Meta veya yalnız Google; `both`: ikisi birlikte. */
+export type PackageAdsPricing = { single: number; both: number };
 
 /** Kurulum (bir kere) + aylık. `single`: müşteri bulma veya tanıtım maili; `both`: ikisi birlikte. */
 export type OutreachPricing = {
@@ -385,8 +390,8 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     monthlyEmployerCost: 40000,
     thermalPrinterPrice: 12999,
     packages: TR_PACKAGES,
-    // ÖNERİ, onay bekliyor (2026-12-30)
-    outreach: { single: { setupFee: 18500, price: 3500 }, both: { setupFee: 35000, price: 4900 } },
+    outreach: { single: { setupFee: 25000, price: 3500 }, both: { setupFee: 45000, price: 5900 } },
+    packageAds: { single: 5000, both: 8500 },
     creditPacks: [
       { key: 'voice-200', product: 'voice', units: 200, price: 3200, unitRate: 16, name: 'İlk paket' },
       { key: 'voice-500', product: 'voice', units: 500, price: 7499, unitRate: 15, name: 'Başlangıç' },
@@ -403,8 +408,9 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     monthlyEmployerCost: 2200,
     thermalPrinterPrice: 200,
     packages: GB_PACKAGES,
-    // ÖNERİ, onay bekliyor (2026-12-30)
-    outreach: { single: { setupFee: 500, price: 100 }, both: { setupFee: 950, price: 149 } },
+    outreach: { single: { setupFee: 800, price: 120 }, both: { setupFee: 1450, price: 219 } },
+    // ÖNERİ, onay bekliyor (2026-12-30): paketle birlikte reklam yönetiminin £ fiyatları
+    packageAds: { single: 75, both: 115 },
     creditPacks: [
       { key: 'voice-200', product: 'voice', units: 200, price: 60, unitRate: 0.3, name: 'First pack' },
       { key: 'voice-500', product: 'voice', units: 500, price: 140, unitRate: 0.28, name: 'Starter' },
