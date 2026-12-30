@@ -8,7 +8,7 @@ import {
 import { type RegionalPricing } from '../../config/pricing';
 import { formatUnitRate } from '../../utils/formatPrice';
 import { CUSTOM_GROUPS, GROUPS, ITEMS, PACKAGE_ROWS } from '../../content/fiyatSecici';
-import { Amount, Was, useMoney, useOwnerView, type Money } from './fiyatParts';
+import { Amount, Was, taxNotes, useMoney, useOwnerView, type Money } from './fiyatParts';
 import { FiyatSepeti } from './FiyatSepeti';
 import '../../styles/fiyat-secici.css';
 
@@ -58,7 +58,7 @@ export default function Fiyatlandirma() {
           <div className="v3-tag">{t('Fiyatlandırma', 'Pricing')}</div>
           <h1 className="v3-h1">{t('Fiyatlar açık.', 'Prices are public.')}<br /><span className="soft">{t('İhtiyacınız olanı seçin.', 'Pick what you need.')}</span></h1>
           <p className="v3-lede">{t('Kalemleri ekleyin, aylık ve kurulum toplamını görün, listeyi WhatsApp’tan gönderip teklif isteyin.', 'Add items, see the monthly and setup totals, then send the list on WhatsApp to request a quote.')}</p>
-          <p className="pick-usage-note">{t('Yapay zeka, mesaj ve veri gibi kullanım ücretleri fiyatlara dahil değildir, size aittir. Her kalemin altında yazar.', 'Usage fees such as AI, messages and data are not in these prices; you pay them. Each item says which.')}</p>
+          <p className="pick-usage-note">{t('Yapay zeka, mesaj ve veri gibi kullanım ücretleri fiyatlara dahil değildir, size aittir. Her kalemin altında yazar.', 'Usage fees such as AI, messages and data are not in these prices; you pay them. Each item says which.')}{taxNotes(money, isEN).map((n) => <span key={n} data-tax> {n}</span>)}</p>
         </header>
 
         <div className="pick-layout">

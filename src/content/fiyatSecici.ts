@@ -1,5 +1,6 @@
 /* Fiyat seçici metinleri. Rakam yok: hepsi pricing.ts'den. */
 import type { ItemId } from '../config/basket';
+import type { PricingRegionCode } from '../config/pricing';
 
 type L = { tr: string; en: string };
 
@@ -14,6 +15,10 @@ const DEMO_TERMS: L = {
   tr: 'Canlı demo · 14 gün içinde kurulum ücreti iadesi · en az 3 ay',
   en: 'Live demo · setup fee refundable within 14 days · 3-month minimum',
 };
+const REFUND_TERMS: L = {
+  tr: '14 gün içinde kurulum ücreti iadesi · en az 3 ay',
+  en: 'Setup fee refundable within 14 days · 3-month minimum',
+};
 const STOP_TERMS: L = { tr: 'Aylık · istediğiniz zaman durdurabilirsiniz', en: 'Monthly · stop any time' };
 const SEPARATE_TERMS: L = {
   tr: 'Süre ve deneme koşulları teklifte yazılır',
@@ -23,6 +28,18 @@ const WEB_TERMS: L = { tr: 'Tek seferlik · ilk yıl barındırma dahil', en: 'O
 const MESSAGE_USAGE: L = {
   tr: 'Yapay zeka kullanımı ve WhatsApp mesajları size aittir.',
   en: 'You pay for AI usage and WhatsApp messages.',
+};
+
+/** Fatura ve vergi notu ziyaretçinin bölgesine göre değişir (dile göre değil). VAT kaydı alınırsa GB metni güncellenir. */
+export const TAX_NOTE: Record<PricingRegionCode, L> = {
+  TR: {
+    tr: 'Faturanız İngiltere’deki şirketimizden KDV’siz kesilir. Türkiye’deki vergi beyanı firmanıza aittir.',
+    en: 'Your invoice is issued by our UK company without VAT. Any tax return due in Turkey is your company’s responsibility.',
+  },
+  GB: {
+    tr: 'VAT kaydımız yoktur, fiyatlara VAT eklenmez.',
+    en: 'We are not VAT registered, so no VAT is added to our prices.',
+  },
 };
 
 /** İşe özel iş: yalnız adı gösterilir, fiyatı görüşmede belirlenir. */
@@ -106,7 +123,7 @@ export const ITEMS: Record<ItemId, Item> = {
       tr: 'Yeni Google yorumlarınıza cevap hazırlanır. Tek işletme sayfası içindir.',
       en: 'Replies are prepared for your new Google reviews. Covers one business profile.',
     },
-    terms: DEMO_TERMS,
+    terms: REFUND_TERMS,
     usage: { tr: 'Yapay zeka kullanımı size aittir.', en: 'You pay for AI usage.' },
   },
   bulma: {

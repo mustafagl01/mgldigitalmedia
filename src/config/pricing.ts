@@ -381,7 +381,7 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     thermalPrinterPrice: 12999,
     packages: TR_PACKAGES,
     outreach: { setupFee: 19500, price: 3500 },
-    // ÖNERİ, onay bekliyor (2026-12-30): Instagram ve Google yorum fiyatları
+    // 2026-12-30, kullanıcı onayı: Instagram ve Google yorum fiyatları
     extras: { instagram: { setupFee: 12999, price: 649 }, reviews: { setupFee: 12999, price: 1490 } },
     packageAds: { single: 5000, both: 8500 },
     creditPacks: [
@@ -401,9 +401,9 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     thermalPrinterPrice: 200,
     packages: GB_PACKAGES,
     outreach: { setupFee: 300, price: 55 },
-    // ÖNERİ, onay bekliyor (2026-12-30): Instagram ve Google yorum fiyatları
+    // 2026-12-30, kullanıcı onayı: Instagram ve Google yorum fiyatları
     extras: { instagram: { setupFee: 200, price: 9.9 }, reviews: { setupFee: 200, price: 25 } },
-    // ÖNERİ, onay bekliyor (2026-12-30): paketle birlikte reklam yönetiminin £ fiyatları
+    // 2026-12-30, kullanıcı onayı: paketle birlikte reklam yönetiminin £ fiyatları
     packageAds: { single: 75, both: 115 },
     creditPacks: [
       { key: 'voice-200', product: 'voice', units: 200, price: 60, unitRate: 0.3, name: 'First pack' },

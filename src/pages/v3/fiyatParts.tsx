@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { REGIONAL_PRICING, type PricingRegionCode, type RegionalPricing } from '../../config/pricing';
 import { useLocation } from '../../contexts/LocationContext';
 import { formatPrice, ablativeTR } from '../../utils/formatPrice';
+import { TAX_NOTE } from '../../content/fiyatSecici';
 
 /* Fiyat seçicinin gösterim parçaları.
    Ziyaretçi yalnız kendi bölgesinin para birimini görür. Sahibinin "ikili" görünümü
@@ -48,6 +49,12 @@ export type Money = {
 export function useMoney(dual: boolean): Money {
   const { region, isLoadingLocation } = useLocation();
   return dual ? { regions: ['GB', 'TR'], ready: true } : { regions: [region], ready: !isLoadingLocation };
+}
+
+/** Vergi cümlesi: bölge belli olunca, o bölgenin metni. */
+export function taxNotes(money: Money, isEN: boolean): string[] {
+  if (!money.ready) return [];
+  return money.regions.map((r) => (money.regions.length > 1 ? `${CUR_NAME[r]}: ` : '') + TAX_NOTE[r][isEN ? 'en' : 'tr']);
 }
 
 type AmountProps = {

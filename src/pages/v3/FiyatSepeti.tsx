@@ -5,7 +5,7 @@ import { ITEMS } from '../../content/fiyatSecici';
 import { REGIONAL_PRICING, type PricingRegionCode, type RegionalPricing } from '../../config/pricing';
 import { whatsappLink } from '../pricing/shared';
 import { useV3 } from '../../components/v3/parts';
-import { Amount, Was, CUR_NAME, type Money } from './fiyatParts';
+import { Amount, Was, taxNotes, CUR_NAME, type Money } from './fiyatParts';
 
 /* Sepet: telefonda alta yapışık çubuk, geniş ekranda yan sütun. Ödeme yok; liste WhatsApp'a gider. */
 
@@ -164,6 +164,7 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
               {usage && <li>{t('Yapay zeka, mesaj ve firma verisi gibi kullanım ücretleri size aittir.', 'You pay usage fees such as AI, messages and business data.')}</li>}
               {sel.items.includes('whatsapp') && <li>{t('WhatsApp yapay zeka cevapları yanıt paketinden ya da yanıt başına ödenir; ikinci bir yapay zeka ücreti yoktur.', 'WhatsApp AI replies are paid from a bundle or per reply; there is no second AI charge for them.')}</li>}
               {ads && <li>{t('Reklam bütçesi ve görsel/video yapay zeka kullanımı size aittir.', 'Ad budget and image/video AI usage are paid by you.')}</li>}
+              {taxNotes(money, isEN).map((n) => <li key={n} data-tax>{n}</li>)}
               <li>{t('Ödeme burada alınmaz. Kesin fiyat ve koşullar yazılı teklifte belirtilir.', 'No payment is taken here. Final price and terms are set out in a written quote.')}</li>
             </ul>
           </div>
