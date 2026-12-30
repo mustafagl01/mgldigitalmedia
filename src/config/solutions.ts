@@ -452,8 +452,8 @@ export const SOLUTIONS: Record<SectorKey, SectorContent> = {
       {
         q: { tr: 'Reklam yönetimi dahil mi?', en: 'Is ad management included?' },
         a: {
-          tr: 'Ayrı kalemdir. Meta reklam yönetimi 6.499 TL/ay (£99); Meta ve Google birlikte 10.999 TL/ay (£169). Eklendiğinde Meta lead kampanyası ve WhatsApp devri birlikte kurulur. Reklam bütçesi doğrudan platforma, kendi kartınızdan ödenir.',
-          en: 'This is a separate line. Meta ads management is £99/month; Meta and Google together are £169/month. When added, Meta lead campaigns and WhatsApp hand-off are set up together. Ad spend is paid directly to the platform from your own card.',
+          tr: 'Ayrı kalemdir. Meta reklam yönetimi 6.499 TL/ay (£100); Meta ve Google birlikte 10.999 TL/ay (£150). Eklendiğinde Meta lead kampanyası ve WhatsApp devri birlikte kurulur. Reklam bütçesi doğrudan platforma, kendi kartınızdan ödenir.',
+          en: 'This is a separate line. Meta ads management is £100/month; Meta and Google together are £150/month. When added, Meta lead campaigns and WhatsApp hand-off are set up together. Ad spend is paid directly to the platform from your own card.',
         },
       },
     ],
@@ -673,8 +673,8 @@ export const SOLUTIONS: Record<SectorKey, SectorContent> = {
       {
         q: { tr: 'Aylık ücret nedir?', en: 'What is the monthly fee?' },
         a: {
-          tr: 'Meta + Google reklam yönetimi 10.999 TL/ay (£169) ve asistan sistem bedeli 649 TL/ay (£9,90). Asistanda kurulum ücreti yoktur; reklam bütçesi doğrudan platforma ödenir.',
-          en: 'Meta + Google ads management is £169/month plus the £9.90/month assistant system fee. There is no setup fee for the assistant; ad spend is paid directly to the platform.',
+          tr: 'Meta + Google reklam yönetimi 10.999 TL/ay (£150) ve asistan sistem bedeli 649 TL/ay (£9,90). Asistanda kurulum ücreti yoktur; reklam bütçesi doğrudan platforma ödenir.',
+          en: 'Meta + Google ads management is £150/month plus the £9.90/month assistant system fee. There is no setup fee for the assistant; ad spend is paid directly to the platform.',
         },
       },
       {

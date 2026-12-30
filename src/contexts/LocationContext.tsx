@@ -69,6 +69,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
 
       try {
         const response = await fetch(LOCATION_API_URL, {
+          signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(4000) : undefined,
           headers: {
             Accept: 'application/json',
           },

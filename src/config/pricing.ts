@@ -152,7 +152,15 @@ export type RegionalPricing = {
   /** Termal yazıcı — takeaway'de opsiyonel donanım. */
   thermalPrinterPrice: number;
   packages: Record<PackageTierKey, PackageTier>;
+  /** Müşteri bulma ve tanıtım maili (fiyat seçici). */
+  outreach: OutreachPricing;
   creditPacks: CreditPack[];
+};
+
+/** Kurulum (bir kere) + aylık. `single`: müşteri bulma veya tanıtım maili; `both`: ikisi birlikte. */
+export type OutreachPricing = {
+  single: { setupFee: number; price: number };
+  both: { setupFee: number; price: number };
 };
 
 const TR_PACKAGES: Record<PackageTierKey, PackageTier> = {
@@ -377,6 +385,8 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     monthlyEmployerCost: 40000,
     thermalPrinterPrice: 12999,
     packages: TR_PACKAGES,
+    // ÖNERİ, onay bekliyor (2026-12-30)
+    outreach: { single: { setupFee: 18500, price: 3500 }, both: { setupFee: 35000, price: 4900 } },
     creditPacks: [
       { key: 'voice-200', product: 'voice', units: 200, price: 3200, unitRate: 16, name: 'İlk paket' },
       { key: 'voice-500', product: 'voice', units: 500, price: 7499, unitRate: 15, name: 'Başlangıç' },
@@ -393,6 +403,8 @@ export const REGIONAL_PRICING: Record<PricingRegionCode, RegionalPricing> = {
     monthlyEmployerCost: 2200,
     thermalPrinterPrice: 200,
     packages: GB_PACKAGES,
+    // ÖNERİ, onay bekliyor (2026-12-30)
+    outreach: { single: { setupFee: 500, price: 100 }, both: { setupFee: 950, price: 149 } },
     creditPacks: [
       { key: 'voice-200', product: 'voice', units: 200, price: 60, unitRate: 0.3, name: 'First pack' },
       { key: 'voice-500', product: 'voice', units: 500, price: 140, unitRate: 0.28, name: 'Starter' },

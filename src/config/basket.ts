@@ -1,0 +1,171 @@
+/**
+ * Fiyat seçici sepet hesabı (/fiyatlandirma). Saf fonksiyonlar: React yok, rakam yok.
+ * Bütün tutarlar pricing.ts'den gelen RegionalPricing'den okunur.
+ */
+import type { PackageTierKey, RegionalPricing } from './pricing';
+
+export const ITEM_IDS = [
+  'paket',
+  'teklif', 'hatirlatma', 'bulma', 'mail', 'baska',
+  'meta', 'google',
+  'whatsapp', 'telefon',
+  'tek', 'kurumsal', 'entegre',
+] as const;
+export type ItemId = (typeof ITEM_IDS)[number];
+
+/** "Uçtan uca otomasyon" içinde gelen, ayrıca ücret alınmayan kalemler. */
+export const PACKAGE_CONTENTS: ItemId[] = ['teklif', 'hatirlatma', 'bulma', 'mail', 'whatsapp'];
+export const WEB_ITEMS: ItemId[] = ['tek', 'kurumsal', 'entegre'];
+
+export const MINUTE_PACKS = [200, 500, 1000] as const;
+export type Minutes = (typeof MINUTE_PACKS)[number];
+
+export type Selection = { items: ItemId[]; minutes: Minutes; printer: boolean };
+
+export const EMPTY_SELECTION: Selection = { items: [], minutes: 200, printer: false };
+
+export type Amount = { setup: number; monthly: number; yearly: number };
+
+export type Line = Amount & {
+  id: ItemId | 'indirim-mail' | 'indirim-reklam' | 'yazici';
+  kind: 'item' | 'discount' | 'quoted' | 'extra';
+  /** Fiyat "…den başlayan". */
+  from?: boolean;
+};
+
+export type Suggestion = { itemsFirstYear: number; packageFirstYear: number };
+
+export type Basket = Amount & {
+  lines: Line[];
+  from: boolean;
+  suggestion: Suggestion | null;
+};
+
+export const isIncluded = (sel: Selection, id: ItemId) =>
+  sel.items.includes('paket') && PACKAGE_CONTENTS.includes(id);
+
+/** Ekle / çıkar. Web sitesinde yalnız biri seçili kalır. */
+export function toggle(sel: Selection, id: ItemId): Selection {
+  if (sel.items.includes(id)) {
+    return { ...sel, items: sel.items.filter((x) => x !== id), printer: id === 'telefon' ? false : sel.printer };
+  }
+  const rest = WEB_ITEMS.includes(id) ? sel.items.filter((x) => !WEB_ITEMS.includes(x)) : sel.items;
+  return { ...sel, items: ITEM_IDS.filter((x) => x === id || rest.includes(x)) };
+}
+
+export function addAll(sel: Selection, ids: ItemId[]): Selection {
+  return ids.reduce((s, id) => (s.items.includes(id) ? s : toggle(s, id)), sel);
+}
+
+const amount = (setup = 0, monthly = 0, yearly = 0): Amount => ({ setup, monthly, yearly });
+
+const TIER: Partial<Record<ItemId, PackageTierKey>> = {
+  paket: 'automation-complex',
+  teklif: 'automation-connected',
+  hatirlatma: 'automation',
+  meta: 'ads-meta',
+  google: 'ads-google',
+  whatsapp: 'whatsapp',
+  tek: 'web-landing',
+  kurumsal: 'web-site',
+  entegre: 'web-integrated',
+};
+
+/** Tek kalemin liste fiyatı (indirimsiz, paketten bağımsız). "baska" için fiyat yok. */
+export function itemAmount(pricing: RegionalPricing, id: ItemId, minutes: Minutes = 200): Amount {
+  if (id === 'baska') return amount();
+  if (id === 'bulma' || id === 'mail') {
+    return amount(pricing.outreach.single.setupFee, pricing.outreach.single.price);
+  }
+  if (id === 'telefon') {
+    const pack = pricing.creditPacks.find((p) => p.product === 'voice' && p.units === minutes);
+    return amount(pricing.packages.voice.setupFee, pack?.price ?? 0);
+  }
+  const tier = pricing.packages[TIER[id]!];
+  if (tier.priceUnit === 'year') return amount(tier.setupFee, 0, tier.price);
+  return amount(tier.setupFee, tier.price);
+}
+
+/** Birlikte alınan iki kalemde otomatik indirim (negatif tutar). */
+export function bundleDiscount(pricing: RegionalPricing, pair: 'mail' | 'reklam'): Amount {
+  if (pair === 'mail') {
+    const { single, both } = pricing.outreach;
+    return amount(both.setupFee - single.setupFee * 2, both.price - single.price * 2);
+  }
+  const p = pricing.packages;
+  return amount(0, p['ads-both'].price - p['ads-meta'].price - p['ads-google'].price);
+}
+
+const sum = (lines: Amount[]): Amount =>
+  lines.reduce((t, l) => amount(t.setup + l.setup, t.monthly + l.monthly, t.yearly + l.yearly), amount());
+
+const firstYear = (a: Amount) => a.setup + a.monthly * 12;
+
+export function computeBasket(pricing: RegionalPricing, sel: Selection): Basket {
+  const has = (id: ItemId) => sel.items.includes(id) && !isIncluded(sel, id);
+  const lines: Line[] = [];
+
+  for (const id of ITEM_IDS) {
+    if (!has(id)) continue;
+    if (id === 'baska') {
+      lines.push({ id, kind: 'quoted', ...amount() });
+      continue;
+    }
+    lines.push({
+      id,
+      kind: 'item',
+      from: TIER[id] ? pricing.packages[TIER[id]!].priceFrom : false,
+      ...itemAmount(pricing, id, sel.minutes),
+    });
+    if (id === 'mail' && has('bulma')) {
+      lines.push({ id: 'indirim-mail', kind: 'discount', ...bundleDiscount(pricing, 'mail') });
+    }
+    if (id === 'google' && has('meta')) {
+      lines.push({ id: 'indirim-reklam', kind: 'discount', ...bundleDiscount(pricing, 'reklam') });
+    }
+    if (id === 'telefon' && sel.printer) {
+      lines.push({ id: 'yazici', kind: 'extra', ...amount(pricing.thermalPrinterPrice) });
+    }
+  }
+
+  // Öneri: ayrı seçilen paket içeriği, ilk yıl toplamında paketi geçiyorsa.
+  let suggestion: Suggestion | null = null;
+  if (!sel.items.includes('paket')) {
+    const covered = lines.filter(
+      (l) => PACKAGE_CONTENTS.includes(l.id as ItemId) || l.id === 'indirim-mail',
+    );
+    const itemsFirstYear = firstYear(sum(covered));
+    const packageFirstYear = firstYear(itemAmount(pricing, 'paket'));
+    if (itemsFirstYear > packageFirstYear) suggestion = { itemsFirstYear, packageFirstYear };
+  }
+
+  return { lines, ...sum(lines), from: lines.some((l) => l.from), suggestion };
+}
+
+/** Öneri kabul edilince: paket eklenir; kapsadığı kalemler "pakete dahil" olur. */
+export const switchToPackage = (sel: Selection) => addAll(sel, ['paket']);
+
+/* ── Adres satırıyla paylaşım. Para birimi bilerek adreste YOK. ── */
+
+export function encodeSelection(sel: Selection): string {
+  if (!sel.items.length) return '';
+  const q = [`s=${sel.items.join(',')}`];
+  if (sel.items.includes('telefon')) {
+    if (sel.minutes !== 200) q.push(`dk=${sel.minutes}`);
+    if (sel.printer) q.push('yazici=1');
+  }
+  return q.join('&');
+}
+
+export function decodeSelection(search: string): Selection {
+  const q = new URLSearchParams(search);
+  const wanted = (q.get('s') ?? '').split(',').filter((x): x is ItemId => (ITEM_IDS as readonly string[]).includes(x));
+  const dk = Number(q.get('dk'));
+  const base: Selection = {
+    items: [],
+    minutes: (MINUTE_PACKS as readonly number[]).includes(dk) ? (dk as Minutes) : 200,
+    printer: false,
+  };
+  const sel = addAll(base, wanted);
+  return { ...sel, printer: q.get('yazici') === '1' && sel.items.includes('telefon') };
+}
