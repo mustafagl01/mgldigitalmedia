@@ -138,7 +138,7 @@ export function FiyatSepeti({ sel, setSel, remove, money, dual }: Props) {
             {money.ready && suggestionShows.length > 0 && (
               <div className="pick-suggest">
                 <strong>{t('Paket daha uygun olabilir', 'The package may cost less')}{dual && ` (${suggestionShows.map((r) => CUR_NAME[r]).join(', ')})`}</strong>
-                <p>{t('“Uçtan uca otomasyon” paketine geçerseniz ilk yıl toplamınız düşer (paketin başlangıç fiyatıyla). Pakette en az süre 12 aydır.', 'Switching to “End-to-end automation” lowers your first-year total (at the package starting price). The package has a 12-month minimum.')}</p>
+                <p>{t('“Uçtan uca otomasyon” paketine geçerseniz ilk yıl toplamınız düşer (paketin başlangıç fiyatıyla). Pakette süre taahhüdü yok.', 'Switching to “End-to-end automation” lowers your first-year total (at the package starting price). The package has no minimum term.')}</p>
                 {(['setup', 'monthly'] as const).map((k) => (
                   <div key={k} className="pick-suggest__row">
                     <span>{k === 'setup' ? t('Kurulum', 'Setup') : t('Aylık', 'Monthly')}</span>

@@ -10,7 +10,7 @@ export const ITEMS: Record<ItemId, { name: L; text: L; terms: L }> = {
       tr: 'Tekliften müşteri bulmaya kadar bütün süreç tek pakette.',
       en: 'The whole process, from quotes to finding customers, in one package.',
     },
-    terms: { tr: 'Tek süreçle 14 gün ücretsiz deneme · en az 12 ay', en: 'Free 14-day trial on one process · 12-month minimum' },
+    terms: { tr: 'Tek süreçle 14 gün ücretsiz deneme · süre taahhüdü yok', en: 'Free 14-day trial on one process · no minimum term' },
   },
   teklif: {
     name: { tr: 'Teklif hazırlama', en: 'Quote preparation' },

@@ -86,7 +86,7 @@ export default function Ureticiler() {
             <div className="v3-card is-featured">
               <span className="v3-chip">{t('Kapsamlı', 'Complex')}</span>
               <div className="v3-price">{formatFrom(cx.price, region, isEN)}<small>{t(' / ay', ' / month')}</small></div>
-              <p>{t(`Kurulum ${formatFrom(cx.setupFee, region, false)} başlar · ERP, belge okuma, çok dil · ayda 100 karmaşık talep dahil · en az 12 ay`, `Setup from ${formatPrice(cx.setupFee, region)} · ERP, document reading, multilingual · 100 complex requests a month · 12-month minimum`)}</p>
+              <p>{t(`Kurulum ${formatFrom(cx.setupFee, region, false)} başlar · ERP, belge okuma, çok dil · ayda 100 karmaşık talep dahil · süre taahhüdü yok`, `Setup from ${formatPrice(cx.setupFee, region)} · ERP, document reading, multilingual · 100 complex requests a month · no minimum term`)}</p>
             </div>
           </div>
           <p style={{ marginTop: 16 }}><a href="/fiyatlandirma" style={{ fontWeight: 600 }}>{t('Tüm fiyatlar →', 'All pricing →')}</a></p>

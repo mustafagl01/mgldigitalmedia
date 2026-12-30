@@ -97,8 +97,8 @@ export const AUTOMATION_TIERS: AutomationTierContent[] = [
       ],
     },
     terms: {
-      tr: '14 gün ücretsiz deneme tek belge türü veya tek süreçle yapılır. En az 12 ay.',
-      en: '14-day free trial on one document type or one process. Minimum 12 months.',
+      tr: '14 gün ücretsiz deneme tek belge türü veya tek süreçle yapılır. Süre taahhüdü yok.',
+      en: '14-day free trial on one document type or one process. No minimum term.',
     },
   },
   {
